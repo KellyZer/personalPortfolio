@@ -914,9 +914,14 @@ wtabs.forEach(t => {
 });
 
 /* gameplay loop plays only while it is on screen */
+/* pause the ambient music whenever a video plays with its sound on */
+function musicAware(v){
+  const sync = () => { if (!v.paused && !v.muted && v.volume > 0) Snd.suspend(); else Snd.resume(); };
+  ["play","pause","ended","volumechange"].forEach(e => v.addEventListener(e, sync));
+}
 const gameVid = $("#gameVid"); gameVid.src = GAME_VIDEO;
-if (reduce) gameVid.controls = true;
-else new IntersectionObserver(en => { en.forEach(e => { if (e.isIntersecting) gameVid.play().catch(() => {}); else gameVid.pause(); }); }, { threshold:.35 }).observe(gameVid);
+gameVid.controls = true; musicAware(gameVid);
+if (!reduce) new IntersectionObserver(en => { en.forEach(e => { if (e.isIntersecting) gameVid.play().catch(() => {}); else gameVid.pause(); }); }, { threshold:.35 }).observe(gameVid);
 const lb = $("#lb"); let lbTrigger = null;
 function openLb(k, trigger){
   const x = SHOTS.find(v => v.k === k); if (!x) return;
@@ -962,7 +967,7 @@ function openStory(p, trigger, side){
   if (p.video){
     const f = document.createElement("figure"); f.className = "phone";
     const v = document.createElement("video"); v.id = "dVid"; v.muted = true; v.loop = true; v.playsInline = true; v.src = GAME_VIDEO; v.setAttribute("aria-label", "Gameplay recording of Loop");
-    if (reduce) v.controls = true;
+    v.controls = true; musicAware(v);
     const c = document.createElement("figcaption"); c.textContent = "Gameplay recording";
     f.append(v, c); box.prepend(f);
     if (!reduce) v.play().catch(() => {});
