@@ -378,6 +378,12 @@ a.story{text-decoration:none;color:inherit}
 .shots.one .shot img{aspect-ratio:auto;height:auto}
 .shots.s3 .shot img{aspect-ratio:16/10}
 .dshots .phone{max-width:230px;margin:0 auto 4px}
+.dshots .demo{grid-column:1/-1;margin:0}
+.demo video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:16px;background:#111;border:1px solid var(--glass-line);box-shadow:0 16px 36px -18px rgba(24,60,30,.55)}
+.demo figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:.85rem;opacity:.9}
+.demo .vlang{display:inline-flex;flex-direction:row;flex:none;gap:4px;padding:3px;border-radius:99px;background:var(--chip);border:1px solid var(--line)}
+.demo .vlang button{border:0;white-space:nowrap;background:transparent;color:inherit;font:inherit;font-size:.8rem;padding:4px 12px;border-radius:99px;cursor:pointer}
+.demo .vlang button[aria-pressed="true"]{background:#fff;color:#1d3a24;font-weight:600;box-shadow:0 2px 6px -3px rgba(24,60,30,.4)}
 @media (max-width:640px){.gamebox{grid-template-columns:1fr}.phone{max-width:230px;margin:0 auto}.shots.s3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* collapsible work samples */
@@ -738,7 +744,8 @@ const P = [
     did:[`Co-created a zero-infrastructure mobility system that fuses monocular RGB, IMU, and depth estimation into a metric occupancy grid.`,
          `Architected the multimodal navigation UX and voice engine, pairing GPS routing with VLM and OCR signage recognition.`,
          `Designed silence-as-safe audio alerts to keep cognitive load low during real-time obstacle avoidance.`],
-    tags:"Accessibility, spatial AI, multimodal UX, computer vision" },
+    tags:"Accessibility, spatial AI, multimodal UX, computer vision",
+    demo:{poster:"assets/senway-demo-poster.webp", label:"SenWay demo video", src:{en:"assets/senway-demo-en.mp4", zh:"assets/senway-demo-zh.mp4"}} },
   { id:"hack", short:"Hackathons", place:"Palo Alto", where:"Hackathons", tint:"#F6C177", fx:"hack",
     title:"Hackathons", org:"Two builds, each its own project",
     result:"A generative video showcase that won Best Use of PixVerse Models, and a multilingual voice AI booking agent.",
@@ -960,7 +967,25 @@ function openStory(p, trigger, side){
     f.append(v, c); box.prepend(f);
     if (!reduce) v.play().catch(() => {});
   }
-  box.hidden = !(sh.length || p.video);
+  if (p.demo){
+    const d = p.demo, f = document.createElement("figure"); f.className = "demo";
+    const v = document.createElement("video"); v.id = "dDemo"; v.controls = true; v.playsInline = true; v.preload = "metadata";
+    v.poster = d.poster; v.src = d.src.en; v.setAttribute("aria-label", d.label);
+    const c = document.createElement("figcaption");
+    c.innerHTML = `<span>Demo video</span><span class="vlang" role="group" aria-label="Subtitle language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="zh" aria-pressed="false" lang="zh">中文</button></span>`;
+    c.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      const src = d.src[b.dataset.l]; if (v.getAttribute("src") === src) return;
+      const t = v.currentTime, playing = !v.paused;
+      v.src = src;
+      v.addEventListener("loadedmetadata", () => { v.currentTime = t; if (playing) v.play().catch(() => {}); }, {once:true});
+      c.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    }));
+    v.addEventListener("play", () => Snd.suspend());
+    v.addEventListener("pause", () => Snd.resume());
+    v.addEventListener("ended", () => Snd.resume());
+    f.append(v, c); box.prepend(f);
+  }
+  box.hidden = !(sh.length || p.video || p.demo);
   const refs = p.refs || [];
   $("#dLinks").innerHTML = refs.map(r => `<li><a href="${r.u}" target="_blank" rel="noopener noreferrer">${esc(r.t)}</a></li>`).join("");
   $("#dLinks").hidden = $("#dLinksH").hidden = !refs.length;
@@ -973,6 +998,7 @@ function closeDrawer(){
   if (!drawer.classList.contains("open")) return;
   Snd.close();
   const dv = $("#dVid"); if (dv) dv.pause();
+  const dd = $("#dDemo"); if (dd) dd.pause();
   drawer.classList.remove("open"); scrim.classList.remove("open");
   drawer.setAttribute("aria-hidden","true");
   if (lastTrigger && lastTrigger.focus) lastTrigger.focus({preventScroll:true});
