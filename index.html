@@ -393,6 +393,9 @@ a.story{text-decoration:none;color:inherit}
 .phone video{display:block;width:100%;height:auto;border-radius:24px;background:#111;border:1px solid var(--glass-line);box-shadow:0 16px 36px -18px rgba(24,60,30,.55)}
 .phone figcaption{padding:8px 4px 0;font-size:.82rem;color:var(--ink-2);text-align:center}
 .shots.g .shot img{aspect-ratio:16/9}
+.lvids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lvids .demo{margin:0}
+@media (max-width:640px){.lvids{grid-template-columns:1fr}}
 .shots.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .shots.one{grid-template-columns:minmax(0,640px)}
 .shots.one .shot img{aspect-ratio:auto;height:auto}
@@ -527,6 +530,8 @@ a.story{text-decoration:none;color:inherit}
               <figure class="phone"><video id="gameVid" muted loop playsinline preload="metadata" aria-label="Gameplay recording of Loop"></video><figcaption>Gameplay recording</figcaption></figure>
               <div class="shots g" id="gameShots"></div>
             </div>
+            <p class="slbl" style="margin:18px 0 8px">Gameplay videos</p>
+            <div class="lvids" id="loopVids"></div>
             <p class="slbl" style="margin:18px 0 8px">Game scenes</p>
             <div class="shots s3" id="sceneShots"></div>
           </div>
@@ -914,6 +919,17 @@ addEventListener("scroll", () => { if (scrollY < 200) links.forEach(a => a.remov
 /* ---------- Screenshots and lightbox ---------- */
 const SHOTS = [{"k":"run","t":"Finished pipeline run","cap":"A finished run: every pipeline step shows ready, with the 3D Gaussian Splatting and mesh previews on the right.","alt":"Image-to-3D web showcase workspace after a finished run, showing Voxel 3D, 3DGS, mesh, texture, and render steps for a cup model","src":"assets/img-03-1f3befc8.webp","g":"show"},{"k":"ws","t":"Workspace","cap":"Workspace: upload images, then Voxel 3D, 3DGS, and mesh steps, each with its own re-run control.","alt":"Image-to-3D web showcase workspace with the upload area and pipeline steps","src":"assets/img-04-dc2ec733.webp","g":"show"},{"k":"coll","t":"Model collection","cap":"Collection: saved models with rename, share, and download, plus a larger preview.","alt":"Collection page listing saved 3D models with a large preview of a cup model","src":"assets/img-05-5a79aa07.webp","g":"show"},{"k":"share","t":"Share page","cap":"Share page: a public link for viewing a saved 3D model.","alt":"Shared 3D model page showing a Gaussian splat of a cup","src":"assets/img-06-2d53f8f1.webp","g":"show"},{"k":"g1","t":"Title slide","cap":"Loop: turning frontier 3D reconstruction into an everyday consumer micro-learning game.","alt":"Title slide of the Loop product presentation","src":"assets/img-07-9ab8c550.webp","g":"game"},{"k":"g2","t":"Problem and opportunity","cap":"The problem and the opportunity: powerful 3D technology with unclear consumer fit, and a spatial object-association play pattern.","alt":"Slide on the problem of unclear consumer fit for 3D reconstruction and the opportunity in object-association play","src":"assets/img-08-31a3057b.webp","g":"game"},{"k":"g3","t":"Core loop","cap":"The core loop: explore, learn and recall, risk and reward, then collect and forge.","alt":"Slide describing the four-step core loop of the game","src":"assets/img-09-d8bdfe2f.webp","g":"game"},{"k":"g4","t":"Product iteration","cap":"Product iteration: keeping players returning without stress, and keeping worlds from going stale.","alt":"Slide on retention without stress and preventing structural staleness, with root causes and solutions","src":"assets/img-10-dd73d0f6.webp","g":"game"},{"k":"g5","t":"Tech stack","cap":"The technical stack: topic-to-image, image-to-3D, automated code embedding, and ambient audio.","alt":"Slide showing the four-step automated AI pipeline and tooling rationale","src":"assets/img-11-d6c4dea8.webp","g":"game"},{"k":"g6","t":"Key outcomes","cap":"Key outcomes: consumer fit for 3D AI, end-to-end automation, and humane engagement design.","alt":"Slide summarizing product and technical validation","src":"assets/img-12-0f2d3798.webp","g":"game"},{"k":"gm1","t":"3 main locations","cap":"The three main locations in the game, shown on phone screens.","alt":"Slide titled 3 main locations showing three phone screens of the game","src":"assets/img-13-6925ab2d.webp","g":"scene"},{"k":"gm2","t":"Hideout","cap":"Scene settings: the Hideout, shown on four phone screens.","alt":"Slide titled Settings, Hideout, showing four phone screens","src":"assets/img-14-65848f0f.webp","g":"scene"},{"k":"gm3","t":"Hideout, continued","cap":"More of the Hideout, shown on four phone screens.","alt":"Second Hideout slide showing four phone screens with in-game dialogs","src":"assets/img-15-875c7704.webp","g":"scene"},{"k":"gm4","t":"Hideout, continued","cap":"More of the Hideout, including collected objects, shown on four phone screens.","alt":"Third Hideout slide showing four phone screens with collected objects","src":"assets/img-16-d2b463fc.webp","g":"scene"},{"k":"gm5","t":"Maze scene","cap":"Scene settings: the Maze scene, shown on four phone screens.","alt":"Slide titled Settings, Maze scene, showing four phone screens","src":"assets/img-17-c01b22fa.webp","g":"scene"},{"k":"gm6","t":"Study room","cap":"Scene settings: the Study Room, a newer scene, shown on four phone screens.","alt":"Slide titled Settings, Study room, showing four phone screens of a library setting","src":"assets/img-18-419d0f31.webp","g":"scene"},{"k":"pm1","t":"Presenting at Manycore and Zhejiang University","cap":"Presenting “Spatial Intelligence and Product Building” in the Manycore and Zhejiang University program.","alt":"Kelly Zheng presenting at a podium beside a screen titled Spatial Intelligence and Product Building, with Manycore and Zhejiang University logos","src":"assets/img-19-8a22e66e.webp","g":"pm"}];
 const GAME_VIDEO = "assets/video-01-d9304f41.mp4";
+const LOOP_VIDS = [
+  { src:"assets/loop-finds.mp4", poster:"assets/loop-finds-poster.webp", cap:"Browsing finds one by one on the pedestal" },
+  { src:"assets/loop-collection.mp4", poster:"assets/loop-collection-poster.webp", cap:"The collection room: all 31 finds, drag to browse" }
+];
+const loopVidFig = x => {
+  const f = document.createElement("figure"); f.className = "demo";
+  const v = document.createElement("video"); v.controls = true; v.playsInline = true; v.preload = "none";
+  v.poster = x.poster; v.src = x.src; v.setAttribute("aria-label", "Loop gameplay video: " + x.cap);
+  const c = document.createElement("figcaption"); c.textContent = x.cap;
+  f.append(v, c); musicAware(v); return f;
+};
 const shotHTML = (x, big) => `<button type="button" class="shot" data-shot="${x.k}"><img src="${x.src}" alt="${x.alt}" loading="lazy"><span>${big ? x.cap : x.t}</span></button>`;
 $("#expShots").innerHTML = SHOTS.filter(x => x.g === "show").map(x => shotHTML(x, false)).join("");
 $("#gameShots").innerHTML = SHOTS.filter(x => x.g === "game").map(x => shotHTML(x, false)).join("");
@@ -925,12 +941,12 @@ const sBtn = $("#samplesBtn"), sBox = $("#samples");
 sBtn.addEventListener("click", () => {
   const open = sBox.hidden; sBox.hidden = !open; sBtn.setAttribute("aria-expanded", String(open));
   $("#samplesLbl").textContent = open ? "Hide work samples" : "View work samples";
-  if (!open) gameVid.pause();
+  if (!open) sBox.querySelectorAll("video").forEach(v => v.pause());
 });
 
 /* work-sample tabs */
 const wtabs = [...document.querySelectorAll(".wtab")];
-function selTab(t){ wtabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; }); }
+function selTab(t){ wtabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; const pnl = document.getElementById(x.getAttribute("aria-controls")); pnl.hidden = !on; if (!on) pnl.querySelectorAll("video").forEach(v => v.pause()); }); }
 wtabs.forEach(t => {
   t.addEventListener("click", () => selTab(t));
   t.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ const n = wtabs[(wtabs.indexOf(t) + (e.key === "ArrowRight" ? 1 : wtabs.length - 1)) % wtabs.length]; selTab(n); n.focus(); } });
@@ -942,10 +958,11 @@ function musicAware(v){
   const sync = () => { if (!v.paused && !v.muted && v.volume > 0) Snd.suspend(); else Snd.resume(); };
   ["play","pause","ended","volumechange"].forEach(e => v.addEventListener(e, sync));
 }
+LOOP_VIDS.forEach(x => $("#loopVids").appendChild(loopVidFig(x)));
 const gameVid = $("#gameVid"); gameVid.src = GAME_VIDEO;
 gameVid.controls = true; musicAware(gameVid);
 let autoPausing = false, userPaused = false;   /* once a visitor pauses it, scrolling never restarts it */
-gameVid.addEventListener("pause", () => { if (!autoPausing) userPaused = true; autoPausing = false; });
+gameVid.addEventListener("pause", () => { if (!autoPausing && !gameVid.closest("[hidden]")) userPaused = true; autoPausing = false; });
 gameVid.addEventListener("play", () => { userPaused = false; });
 if (!reduce) new IntersectionObserver(en => { en.forEach(e => {
   if (e.isIntersecting){ if (!userPaused) gameVid.play().catch(() => {}); }
@@ -1034,6 +1051,7 @@ function openStory(p, trigger, side){
     v.controls = true; musicAware(v);
     const c = document.createElement("figcaption"); c.textContent = "Gameplay recording";
     f.append(v, c); box.prepend(f);
+    f.after(...LOOP_VIDS.map(loopVidFig));
     if (!reduce) v.play().catch(() => {});
   }
   if (p.demo){
@@ -1067,7 +1085,7 @@ function closeDrawer(){
   if (!drawer.classList.contains("open")) return;
   Snd.close();
   const dv = $("#dVid"); if (dv) dv.pause();
-  const dd = $("#dDemo"); if (dd) dd.pause();
+  drawer.querySelectorAll("video").forEach(v => v.pause());
   drawer.classList.remove("open"); scrim.classList.remove("open");
   drawer.setAttribute("aria-hidden","true");
   if (lastTrigger && lastTrigger.focus) lastTrigger.focus({preventScroll:true});
