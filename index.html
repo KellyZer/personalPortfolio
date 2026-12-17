@@ -170,6 +170,10 @@ h1{font:400 clamp(2.2rem,min(4.4vw,7.4vh),4.6rem)/1.03 var(--serif);letter-spaci
 .card.feature .cstats{align-self:center;grid-template-columns:1fr;gap:22px;margin:0;padding:0 0 0 34px;border:0;border-left:1px solid var(--line)}
 .chead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .card.feature .chead{justify-content:flex-start;gap:14px}
+.cdemo{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.chead .place{white-space:nowrap}
+.chead{flex-wrap:wrap;row-gap:8px}
+.cdemo svg{width:12px;height:12px;fill:currentColor}
 .place{font-size:.86rem;padding:5px 12px;border-radius:99px;background:var(--chip);border:1px solid var(--glass-line)}
 .ctitle{font:400 clamp(1.7rem,2.6vw,2.2rem)/1.08 var(--serif);margin-top:4px;text-wrap:balance}
 .corg{font-size:.92rem;color:var(--ink-2)}
@@ -323,6 +327,14 @@ footer{padding:22px clamp(20px,5vw,48px) 34px;border-top:1px solid var(--line);c
 /* links list in the story drawer */
 .dh{margin:22px 0 6px;font-size:.88rem;font-weight:600;color:var(--ink-2)}
 .dlinks{list-style:none;margin:0;padding:0}
+.dnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.dnav[hidden]{display:none}
+.dnav button{display:flex;flex-direction:column;gap:3px;padding:12px 16px;border-radius:16px;border:1px solid var(--glass-line);background:var(--chip);color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0;transition:background .2s,transform .2s}
+.dnav button:hover{background:rgba(255,255,255,.75);transform:translateY(-2px)}
+.dnav .dnext{text-align:right;align-items:flex-end}
+.dnav small{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.dnav .dprev small::before{content:"← "} .dnav .dnext small::after{content:" →"}
+.dnav span{font-size:.92rem;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .dlinks li{border-top:1px solid var(--line)}
 .dlinks a{display:block;padding:10px 0;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.35}
 .dlinks a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -361,6 +373,22 @@ a.story{text-decoration:none;color:inherit}
 .lb img{display:block;max-width:100%;max-height:78vh;margin:0 auto;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#fff}
 .lb figcaption{margin-top:14px;color:#EAF4E2;font-size:.95rem;line-height:1.45;max-width:46em;margin-inline:auto}
 .lbx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(234,244,226,.5);background:rgba(8,20,14,.4);color:#EAF4E2;font-size:1.5rem;line-height:1;cursor:pointer}
+.lb figure{touch-action:pan-y}
+.lb img{transition:opacity .18s ease}
+.lb img.swap{opacity:0}
+.lbn{position:absolute;top:calc(24px + env(safe-area-inset-top,0px));left:20px;margin:0;color:#EAF4E2;font-size:.88rem;letter-spacing:.04em;opacity:.85}
+.lba{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(234,244,226,.5);background:rgba(8,20,14,.45);color:#EAF4E2;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}
+.lba:hover{background:rgba(234,244,226,.18)}
+.lba svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lba.prev{left:clamp(8px,2vw,28px)} .lba.next{right:clamp(8px,2vw,28px)}
+.lba[hidden],.lbn[hidden]{display:none}
+.lb:has(.lba:not([hidden])) figure{max-width:min(1500px,calc(100vw - 150px))}
+@media (max-width:640px){
+  .lba{top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:none;width:48px;height:48px}
+  .lba.prev{left:calc(50% - 60px)} .lba.next{right:calc(50% - 60px)}
+  .lb:has(.lba:not([hidden])) figure{max-width:94vw;padding-bottom:64px}
+  .lb img{max-height:68vh}
+}
 @media (max-width:560px){.shots{grid-template-columns:1fr}}
 
 /* work-sample tabs and phone video */
@@ -686,11 +714,18 @@ a.story{text-decoration:none;color:inherit}
   <p class="tags" id="dTags"></p>
   <p class="dh" id="dLinksH" hidden>Links</p>
   <ul class="dlinks" id="dLinks" hidden></ul>
+  <nav class="dnav" id="dNav" aria-label="More stories" hidden>
+    <button type="button" class="dprev" id="dPrev"><small>Previous</small><span id="dPrevT"></span></button>
+    <button type="button" class="dnext" id="dNext"><small>Next</small><span id="dNextT"></span></button>
+  </nav>
 </aside>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+  <p class="lbn" id="lbNum" aria-live="polite"></p>
   <button class="lbx" id="lbClose" type="button" aria-label="Close screenshot">×</button>
+  <button class="lba prev" id="lbPrev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lba next" id="lbNext" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -814,11 +849,11 @@ PR.forEach(x => {
   const li = document.createElement("li"); li.style.setProperty("--tint", x.tint);
   const b = document.createElement("button"); b.type = "button"; b.className = "card glass feature";
   const stats = x.stats.slice(0,3).map(t => `<span><b>${esc(t[0])}</b><i>${esc(t[1])}</i></span>`).join("");
-  b.innerHTML = `<span class="main"><span class="chead"><span class="orb2"></span><span class="place">${x.date}</span></span>
+  b.innerHTML = `<span class="main"><span class="chead"><span class="orb2"></span><span class="place">${x.date}</span>${x.demo ? `<span class="place cdemo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Demo video</span>` : ""}</span>
     ${x.logo ? `<span class="ctrow"><span class="ctitle">${x.title}</span><img class="cicon" src="${x.logo}" alt="${esc(x.short)} app icon" width="64" height="64" loading="lazy" decoding="async"></span>` : `<span class="ctitle">${x.title}</span>`}<span class="corg">${x.org}</span><span class="cres">${x.result}</span>
     <span class="copen"><span>Open the story</span><span class="plus" aria-hidden="true"></span><i class="dot" aria-hidden="true"></i></span></span>
     <span class="cstats">${stats}</span>`;
-  b.addEventListener("click", () => { b.classList.add("seen"); openStory(x, b); if (x.bi != null) markSeen(x.bi); });
+  b.addEventListener("click", () => { b.classList.add("seen"); storySeq = PR; openStory(x, b); if (x.bi != null) markSeen(x.bi); });
   li.appendChild(b); projList.appendChild(li); x.row = b;
   if (x.bi != null) (P[x.bi].links = P[x.bi].links || []).push(b);
 });
@@ -921,11 +956,33 @@ function musicAware(v){
 }
 const gameVid = $("#gameVid"); gameVid.src = GAME_VIDEO;
 gameVid.controls = true; musicAware(gameVid);
-if (!reduce) new IntersectionObserver(en => { en.forEach(e => { if (e.isIntersecting) gameVid.play().catch(() => {}); else gameVid.pause(); }); }, { threshold:.35 }).observe(gameVid);
+let autoPausing = false, userPaused = false;   /* once a visitor pauses it, scrolling never restarts it */
+gameVid.addEventListener("pause", () => { if (!autoPausing) userPaused = true; autoPausing = false; });
+gameVid.addEventListener("play", () => { userPaused = false; });
+if (!reduce) new IntersectionObserver(en => { en.forEach(e => {
+  if (e.isIntersecting){ if (!userPaused) gameVid.play().catch(() => {}); }
+  else if (!gameVid.paused){ autoPausing = true; gameVid.pause(); }
+}); }, { threshold:.35 }).observe(gameVid);
 const lb = $("#lb"); let lbTrigger = null;
+let lbGroup = [], lbIdx = 0;
+function lbShow(i, animate){
+  const n = lbGroup.length; lbIdx = (i + n) % n;
+  const x = SHOTS.find(v => v.k === lbGroup[lbIdx]); if (!x) return;
+  const img = $("#lbImg");
+  const set = () => { img.src = x.src; img.alt = x.alt; $("#lbCap").textContent = x.cap; img.classList.remove("swap"); };
+  if (animate && !reduce){ img.classList.add("swap"); setTimeout(set, 140); } else set();
+  $("#lbNum").textContent = `${lbIdx + 1} / ${n}`;
+  [-1, 1].forEach(d => { const y = SHOTS.find(v => v.k === lbGroup[(lbIdx + d + n) % n]); if (y) new Image().src = y.src; });   /* preload neighbours */
+}
+function lbStep(d){ if (lbGroup.length > 1) lbShow(lbIdx + d, true); }
 function openLb(k, trigger){
-  const x = SHOTS.find(v => v.k === k); if (!x) return;
-  $("#lbImg").src = x.src; $("#lbImg").alt = x.alt; $("#lbCap").textContent = x.cap;
+  if (!SHOTS.some(v => v.k === k)) return;
+  const scope = trigger && (trigger.closest('[role="tabpanel"]') || trigger.closest(".dshots, .shots"));
+  lbGroup = scope ? [...scope.querySelectorAll(".shot")].filter(b => b.offsetParent !== null || b === trigger).map(b => b.dataset.shot) : [k];
+  if (!lbGroup.includes(k)) lbGroup = [k];
+  const multi = lbGroup.length > 1;
+  $("#lbPrev").hidden = $("#lbNext").hidden = $("#lbNum").hidden = !multi;
+  lbShow(lbGroup.indexOf(k), false);
   lbTrigger = trigger || null; lb.hidden = false; document.body.style.overflow = "hidden";
   setTimeout(() => $("#lbClose").focus({preventScroll:true}), 30);
 }
@@ -933,7 +990,26 @@ function closeLb(){ if (lb.hidden) return; lb.hidden = true; document.body.style
 document.addEventListener("click", e => { const b = e.target.closest(".shot"); if (b) openLb(b.dataset.shot, b); });
 $("#lbClose").addEventListener("click", closeLb);
 lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
-addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden){ closeLb(); e.stopImmediatePropagation(); } }, true);
+$("#lbPrev").addEventListener("click", () => lbStep(-1));
+$("#lbNext").addEventListener("click", () => lbStep(1));
+addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape"){ closeLb(); e.stopImmediatePropagation(); }
+  else if (e.key === "ArrowRight"){ lbStep(1); e.preventDefault(); e.stopImmediatePropagation(); }
+  else if (e.key === "ArrowLeft"){ lbStep(-1); e.preventDefault(); e.stopImmediatePropagation(); }
+  else if (e.key === "Tab"){   /* keep focus inside the viewer */
+    const f = [...lb.querySelectorAll("button")].filter(b => !b.hidden);
+    const i = f.indexOf(document.activeElement), j = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i + 1) % f.length;
+    f[j].focus(); e.preventDefault();
+  }
+}, true);
+{ let sx = 0, sy = 0, st = 0;   /* swipe left / right on touch screens */
+  lb.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  lb.addEventListener("touchend", e => {
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 700) lbStep(dx < 0 ? 1 : -1);
+  }, {passive:true});
+}
 
 /* ---------- Drawer ---------- */
 const drawer = $("#drawer"), scrim = $("#scrim"), closeBtn = $("#dClose");
@@ -994,11 +1070,34 @@ function openStory(p, trigger, side){
   const refs = p.refs || [];
   $("#dLinks").innerHTML = refs.map(r => `<li><a href="${r.u}" target="_blank" rel="noopener noreferrer">${esc(r.t)}</a></li>`).join("");
   $("#dLinks").hidden = $("#dLinksH").hidden = !refs.length;
+  drawer._story = p;
+  const seq = storySeq && storySeq.includes(p) && storySeq.length > 1 ? storySeq : null;
+  $("#dNav").hidden = !seq;
+  if (seq){
+    const i = seq.indexOf(p), n = seq.length;
+    $("#dPrevT").textContent = seqName(seq[(i - 1 + n) % n]);
+    $("#dNextT").textContent = seqName(seq[(i + 1) % n]);
+  }
   drawer.classList.add("open"); scrim.classList.add("open");
   drawer.setAttribute("aria-hidden","false");
   setTimeout(() => closeBtn.focus({preventScroll:true}), 60);
 }
-function openDrawer(i, trigger, side){ markSeen(i); openStory(P[i], trigger, side); }
+function openDrawer(i, trigger, side){ markSeen(i); storySeq = P; openStory(P[i], trigger, side); }
+/* previous / next story without closing the panel */
+let storySeq = null;
+const seqName = x => x.short || x.title.split(",")[0];
+const seqTrigger = x => x.row || (x.links || [])[0] || x.el || null;
+function stepStory(d){
+  const cur = drawer._story, list = storySeq; if (!list || !cur) return;
+  const i = list.indexOf(cur); if (i < 0) return;
+  const x = list[(i + d + list.length) % list.length];
+  if (x.row) x.row.classList.add("seen");
+  const bi = list === P ? P.indexOf(x) : x.bi; if (bi != null && bi >= 0) markSeen(bi);
+  openStory(x, seqTrigger(x), drawer.classList.contains("left") ? "left" : undefined);
+  drawer.scrollTop = 0;
+}
+$("#dPrev").addEventListener("click", () => stepStory(-1));
+$("#dNext").addEventListener("click", () => stepStory(1));
 function closeDrawer(){
   if (!drawer.classList.contains("open")) return;
   Snd.close();
