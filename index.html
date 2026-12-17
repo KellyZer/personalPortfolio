@@ -925,7 +925,7 @@ const LOOP_VIDS = [
 ];
 const loopVidFig = x => {
   const f = document.createElement("figure"); f.className = "demo";
-  const v = document.createElement("video"); v.controls = true; v.playsInline = true; v.preload = "none";
+  const v = document.createElement("video"); v.controls = true; v.playsInline = true; v.preload = "none"; v.muted = v.defaultMuted = true; v.setAttribute("muted", "");
   v.poster = x.poster; v.src = x.src; v.setAttribute("aria-label", "Loop gameplay video: " + x.cap);
   const c = document.createElement("figcaption"); c.textContent = x.cap;
   f.append(v, c); musicAware(v); return f;
