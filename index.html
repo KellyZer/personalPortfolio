@@ -928,7 +928,7 @@ const loopVidFig = x => {
   const v = document.createElement("video"); v.controls = true; v.playsInline = true; v.preload = "none"; v.muted = v.defaultMuted = true; v.setAttribute("muted", "");
   v.poster = x.poster; v.src = x.src; v.setAttribute("aria-label", "Loop gameplay video: " + x.cap);
   const c = document.createElement("figcaption"); c.textContent = x.cap;
-  f.append(v, c); musicAware(v); return f;
+  f.append(v, c); return f;
 };
 const shotHTML = (x, big) => `<button type="button" class="shot" data-shot="${x.k}"><img src="${x.src}" alt="${x.alt}" loading="lazy"><span>${big ? x.cap : x.t}</span></button>`;
 $("#expShots").innerHTML = SHOTS.filter(x => x.g === "show").map(x => shotHTML(x, false)).join("");
