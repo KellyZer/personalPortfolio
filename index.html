@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kelly Zheng, product and spatial AI</title>
+<meta name="claude:search" content="Interactive portfolio of Kelly Zheng, a Stanford computer science and economics student who builds spatial AI products. A sunlit meadow scene floats six iridescent 3D soap bubbles; popping one bursts it with its own particle effect and opens the story behind a project. Below is a clean work index, background, and contact. Also known as a bubble-pop portfolio or WebGL product manager portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kelly Zheng — Stanford CS and economics student building spatial AI products. Pop the bubbles to explore projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kelly Zheng, product and spatial AI">
+<meta property="og:description" content="Stanford CS and economics student building spatial AI products. Pop the bubbles to explore projects.">
+<meta property="og:image" content="assets/img-02-f663d4ae.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#BCDDEE">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img-01-b1f37784.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky-a:#BCDDEE; --sky-b:#DDEEE4; --sky-c:#EEF3D6;
+  --h1a:#B4D095; --h1b:#86AF6C;
+  --h2a:#82AD60; --h2b:#5D8B4B;
+  --h3a:#5C8C44; --h3b:#3F6F3A;
+  --ink:#16301F; --ink-2:#456049; --page:#EEF4E4; --panel:#F8FBF2; --line:rgba(22,48,31,.14);
+  --chip:rgba(255,255,255,.6); --hover:rgba(255,255,255,.55); --accent:#C2518A;
+  --sun:rgba(255,240,180,.85); --ray:rgba(255,248,205,.22);
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --sky-a:#0D211F; --sky-b:#16342A; --sky-c:#244530;
+    --h1a:#2E5A3B; --h1b:#244A31;
+    --h2a:#234B2E; --h2b:#1B3B26;
+    --h3a:#1A3A25; --h3b:#12291B;
+    --ink:#E8F2E0; --ink-2:#A9C2AE; --page:#0E1B15; --panel:#13241B; --line:rgba(232,242,224,.16);
+    --chip:rgba(10,24,18,.5); --hover:rgba(232,242,224,.06); --accent:#F0A3C4;
+    --sun:rgba(255,226,150,.32); --ray:rgba(255,230,160,.07);
+  }
+}
+:root[data-theme="dark"]{
+  --sky-a:#0D211F; --sky-b:#16342A; --sky-c:#244530;
+  --h1a:#2E5A3B; --h1b:#244A31;
+  --h2a:#234B2E; --h2b:#1B3B26;
+  --h3a:#1A3A25; --h3b:#12291B;
+  --ink:#E8F2E0; --ink-2:#A9C2AE; --page:#0E1B15; --panel:#13241B; --line:rgba(232,242,224,.16);
+  --chip:rgba(10,24,18,.5); --hover:rgba(232,242,224,.06); --accent:#F0A3C4;
+  --sun:rgba(255,226,150,.32); --ray:rgba(255,230,160,.07);
+}
+/* glass tokens shared by every section below the hero */
+:root{--role:#2F6B3C;--glass:rgba(255,255,255,.58);--glass-line:rgba(255,255,255,.8);--card-shadow:0 18px 50px -24px rgba(24,60,30,.5)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--role:#A7D88F;--glass:rgba(16,34,24,.58);--glass-line:rgba(255,255,255,.13);--card-shadow:0 18px 50px -24px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--role:#A7D88F;--glass:rgba(16,34,24,.58);--glass-line:rgba(255,255,255,.13);--card-shadow:0 18px 50px -24px rgba(0,0,0,.7)}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ---------- Hero scene ---------- */
+.hero{position:relative;min-height:max(calc(100svh - env(safe-area-inset-top,0px)),640px);overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,var(--sky-a) 0%,var(--sky-b) 52%,var(--sky-c) 100%);touch-action:pan-y}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:block}
+#labels{position:absolute;inset:0;z-index:5;pointer-events:none}
+.blabel{position:absolute;left:0;top:0;border:0;background:transparent;padding:4px 6px;text-align:center;width:max-content;
+  font:600 13px/1.2 var(--sans);color:#16301F;background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:5px 11px;pointer-events:none;will-change:transform;opacity:0}
+.blabel .seenDot{display:none;width:6px;height:6px;border-radius:50%;background:var(--accent);position:absolute;top:-2px;right:-1px}
+.blabel.seen .seenDot{display:block}
+
+.sound{border:1px solid var(--line);background:var(--chip);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:.85rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+.copy{position:absolute;z-index:6;left:clamp(20px,4vw,48px);top:98px;bottom:34%;width:min(56vw,820px);display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.copy a,.copy button{pointer-events:auto}
+h1{font:400 clamp(2.2rem,min(4.4vw,7.4vh),4.6rem)/1.03 var(--serif);letter-spacing:-.016em;margin:0 0 clamp(12px,2.4vh,26px);text-wrap:balance}
+.intro{max-width:min(36em,100%);margin:0}
+.intro p{margin:0 0 clamp(8px,1.5vh,13px);font-size:clamp(.92rem,min(1.2vw,2.1vh),1.12rem);line-height:1.55;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+.intro .lede{font:400 clamp(1.25rem,min(2.1vw,3.6vh),1.85rem)/1.28 var(--serif);letter-spacing:-.004em;color:var(--ink);margin:0 0 clamp(12px,2.2vh,20px)}
+.intro .lede + p{padding-top:clamp(10px,1.8vh,18px);border-top:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}
+
+@media (max-width:760px){
+  .hero{min-height:max(calc(100svh - env(safe-area-inset-top,0px)),1060px)}
+  .copy{top:84px;bottom:auto;display:block;width:auto;right:20px}
+  h1{font-size:clamp(2.2rem,10.5vw,3rem);margin-bottom:16px}
+  .intro p{font-size:.98rem;margin-bottom:10px}
+  .intro .lede{font-size:1.32rem;margin-bottom:14px}
+  .intro .lede + p{padding-top:12px}
+}
+
+/* ---------- Drawer ---------- */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(10,25,16,.35);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.scrim.open{opacity:1;visibility:visible;transition:opacity .3s}
+.drawer{position:fixed;z-index:60;top:0;right:0;bottom:0;width:min(100vw,max(470px,50vw));max-width:1100px;background:color-mix(in srgb,var(--panel) 66%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border-left:1px solid rgba(255,255,255,.5);color:var(--ink);
+  padding:calc(32px + env(safe-area-inset-top,0px)) clamp(30px,3.4vw,52px) calc(36px + env(safe-area-inset-bottom,0px));overflow:auto;
+  transform:translateX(102%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.8,.2,1),visibility 0s .42s;box-shadow:-20px 0 60px rgba(10,25,16,.18)}
+.drawer.open{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.drawer .close{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:1.4rem;line-height:1;cursor:pointer}
+.orb{width:64px;height:64px;border-radius:50%;margin-bottom:18px;position:relative;
+  background:radial-gradient(circle at 30% 26%,#fff 0 7%,transparent 9%),
+             conic-gradient(from 30deg,var(--tint),#BFE3FF,#F6C6DC,#FFF3B0,var(--tint));
+  box-shadow:inset 0 0 16px rgba(255,255,255,.75),0 8px 24px color-mix(in srgb,var(--tint) 45%,transparent)}
+.drawer .where{margin:0 0 6px;font-size:.9rem;color:var(--ink-2)}
+.drawer h2{font:400 2.3rem/1.05 var(--serif);margin:0 0 8px}
+.drawer .org{margin:0 0 26px;color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:18px;margin:0 0 26px;padding:20px 0;border-block:1px solid var(--line)}
+.stats dt{order:2;font-size:.85rem;color:var(--ink-2);line-height:1.3}
+.stats dd{order:1;margin:0 0 4px;font:400 2.1rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.stats div{display:flex;flex-direction:column}
+.did{margin:0 0 22px;padding-left:1.1em}
+.did li{margin-bottom:10px}
+.tags{margin:0;font-size:.88rem;color:var(--ink-2)}
+
+@media (max-width:760px){
+  .drawer{top:auto;left:0;right:0;width:auto;max-height:86svh;border-radius:22px 22px 0 0;transform:translateY(102%);box-shadow:0 -20px 60px rgba(10,25,16,.2)}
+  .drawer.open{transform:none}
+  .drawer h2{font-size:2rem}
+}
+
+/* ---------- Page body ---------- */
+.page{position:relative;background:linear-gradient(180deg,var(--page) 0%,color-mix(in srgb,var(--page) 80%,var(--sky-c)) 55%,var(--page) 100%);overflow:hidden}
+.fringeWrap{position:relative;height:0;z-index:5;pointer-events:none}
+.fringe{position:absolute;left:0;right:0;bottom:-1px;height:64px;width:100%;display:block}
+.fringe path{fill:var(--page)}
+.deco{position:absolute;border-radius:50%;pointer-events:none;z-index:0;border:1px solid rgba(255,255,255,.75);
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.95) 0 5%,transparent 6%),
+             radial-gradient(circle at 50% 50%,transparent 56%,rgba(255,255,255,.5) 74%,rgba(176,222,255,.4) 100%),
+             conic-gradient(from 20deg,rgba(246,198,220,.38),rgba(191,227,255,.38),rgba(255,243,176,.34),rgba(190,236,206,.38),rgba(246,198,220,.38))}
+:root[data-theme="dark"] .deco{opacity:.35}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .deco{opacity:.35}}
+.d1{width:300px;height:300px;right:-90px;top:340px}
+.d2{width:150px;height:150px;left:-40px;top:980px}
+.d3{width:230px;height:230px;right:6%;top:1800px}
+.d4{width:120px;height:120px;left:7%;top:2500px}
+.d5{width:340px;height:340px;right:-120px;top:3000px}
+.page main,.page footer{position:relative;z-index:1}
+
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(48px,7vw,92px) clamp(20px,5vw,48px) 0}
+.wrap h2.sec{font:400 clamp(2.1rem,4.4vw,3.4rem)/1.04 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.wrap .sub{margin:0 0 34px;color:var(--ink-2);max-width:38em;font-size:1.04rem}
+.glass{background:var(--glass);border:1px solid var(--glass-line);border-radius:28px;box-shadow:var(--card-shadow),inset 0 1px 0 rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}
+
+/* iridescent orb, the page's recurring motif */
+.orb2{display:block;position:relative;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 14px rgba(255,255,255,.8),0 8px 22px -6px color-mix(in srgb,var(--tint) 70%,transparent)}
+.orb2::before{content:"";position:absolute;inset:-25%;background:conic-gradient(from 30deg,var(--tint),#BFE3FF,#F6C6DC,#FFF3B0,var(--tint));transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.orb2::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 24%,#fff 0 7%,transparent 9%),radial-gradient(circle,transparent 55%,rgba(255,255,255,.45))}
+
+/* results strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 8px}
+.strip div{padding:20px 22px;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:0}
+.strip b{font:400 clamp(2.2rem,4vw,3.3rem)/1 var(--serif);font-variant-numeric:tabular-nums}
+.strip span{font-size:.92rem;color:var(--ink-2);line-height:1.4}
+@media (max-width:860px){.strip{grid-template-columns:repeat(2,1fr)}.strip div:nth-child(3){border-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;text-align:left;padding:28px;cursor:pointer;color:inherit;font:inherit;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.card:hover{transform:translateY(-5px);box-shadow:0 28px 60px -26px rgba(24,60,30,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+.card:hover .orb2::before{transform:rotate(140deg)}
+.card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:44px;padding:34px;border-radius:34px}
+.card.feature .main{display:flex;flex-direction:column;gap:12px}
+.card.feature .cstats{align-self:center;grid-template-columns:1fr;gap:22px;margin:0;padding:0 0 0 34px;border:0;border-left:1px solid var(--line)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card.feature .chead{justify-content:flex-start;gap:14px}
+.place{font-size:.86rem;padding:5px 12px;border-radius:99px;background:var(--chip);border:1px solid var(--glass-line)}
+.ctitle{font:400 clamp(1.7rem,2.6vw,2.2rem)/1.08 var(--serif);margin-top:4px;text-wrap:balance}
+.corg{font-size:.92rem;color:var(--ink-2)}
+.cres{font-size:1rem;line-height:1.5}
+.cstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.cstats b{display:block;font:400 1.9rem/1.05 var(--serif);font-variant-numeric:tabular-nums}
+.cstats i{display:block;font-style:normal;font-size:.84rem;color:var(--ink-2);line-height:1.35;margin-top:3px}
+.copen{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:600;font-size:.92rem}
+.copen .plus{width:26px;height:26px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;transition:background .25s,color .25s}
+.copen .plus::before{content:"+";font-size:1.05rem;line-height:1;margin-top:-1px}
+.card:hover .plus{background:var(--ink);color:var(--page)}
+.copen .dot{width:7px;height:7px;border-radius:50%;background:transparent;margin-left:auto}
+.card.seen .dot{background:var(--accent)}
+@media (max-width:820px){.cards{grid-template-columns:1fr}.card.feature{display:flex;padding:28px}.card.feature .cstats{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 0 0;border-left:0;border-top:1px solid var(--line);margin-top:8px}}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.two .glass{padding:28px}
+.two h3{font:400 1.7rem/1.1 var(--serif);margin:0 0 16px}
+.two h4{margin:16px 0 8px;font-size:.88rem;font-weight:600;color:var(--ink-2)}
+.two h4:first-of-type{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 13px;border-radius:99px;background:var(--chip);border:1px solid var(--glass-line);font-size:.9rem}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+
+.contact{padding-bottom:clamp(56px,8vw,96px)}
+.cbox{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:clamp(230px,32%,390px) minmax(0,1fr);min-height:340px;border-radius:36px;color:#EAF4E2;
+  background:radial-gradient(ellipse at 66% -12%,rgba(196,244,170,.5) 0,rgba(110,180,100,.16) 30%,transparent 58%),linear-gradient(180deg,#17402A 0%,#0C2016 100%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -30px rgba(8,30,16,.8)}
+.cbox::before{content:"";position:absolute;z-index:-1;left:58%;top:-30%;width:24%;height:170%;transform:skewX(-9deg);filter:blur(26px);opacity:.75;
+  background:linear-gradient(180deg,rgba(214,255,190,.6),rgba(214,255,190,0) 82%)}
+.cbox .btn{background:#EAF4E2;color:#0F2A1A;border-color:#EAF4E2}
+.cbox .btn.alt{background:transparent;color:#EAF4E2;border-color:rgba(234,244,226,.55)}
+.ctext{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(34px,5vw,64px);position:relative;z-index:1}
+.cbox h2{font:400 clamp(1.9rem,3.8vw,3.1rem)/1.06 var(--serif);max-width:15em;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.cphoto{position:relative;order:-1;min-height:320px;z-index:0}
+.cphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;
+  -webkit-mask-image:linear-gradient(270deg,transparent 0,#000 30%);mask-image:linear-gradient(270deg,transparent 0,#000 30%)}
+@media (max-width:760px){.cbox{grid-template-columns:1fr}.cphoto{order:-1;min-height:0;height:300px}
+  .cphoto img{object-position:50% 14%;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,transparent 100%)}
+  .ctext{padding-top:8px}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;padding:13px 24px;border-radius:99px;background:var(--ink);color:var(--page);text-decoration:none;font-weight:600;border:1px solid var(--ink);transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--ink)}
+footer{padding:22px clamp(20px,5vw,48px) 34px;border-top:1px solid var(--line);color:var(--ink-2);font-size:.85rem;max-width:1120px;margin:0 auto}
+
+
+
+/* persistent header: name and navigation stay with you the whole way down */
+.bar{position:fixed;z-index:45;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) clamp(20px,4vw,48px) 10px;border-bottom:1px solid transparent;
+  transition:background .3s,border-color .3s,box-shadow .3s,padding .3s}
+.bar.scrolled{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom-color:var(--glass-line);box-shadow:0 10px 30px -22px rgba(24,60,30,.5);
+  padding-top:calc(7px + env(safe-area-inset-top,0px));padding-bottom:7px}
+.bar .name{display:inline-flex;align-items:center;gap:11px;font:400 1.3rem/1 var(--serif);text-decoration:none;white-space:nowrap}
+.mini-avatar{flex:none;width:42px;height:42px;border-radius:50%;display:block;overflow:hidden;box-shadow:0 4px 14px -6px rgba(24,60,30,.5)}
+.mini-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.bar nav{display:flex;gap:clamp(4px,1vw,12px);align-items:center;font-size:.92rem}
+.bar nav a{text-decoration:none;padding:6px 12px;border-radius:99px;opacity:.88;transition:background .2s}
+.bar nav a:hover{opacity:1;background:var(--chip)}
+.bar nav a[aria-current]{opacity:1;background:var(--chip);font-weight:600}
+@media (max-width:760px){.bar nav a.opt{display:none}.bar nav a{padding:6px 9px;font-size:.86rem}}
+@media (max-width:560px){.bar .sound{width:32px;height:32px}.bar .sound svg{width:17px;height:17px}.bar{padding-left:14px;padding-right:10px;gap:6px}.bar .name{font-size:1.02rem;gap:7px}.mini-avatar{width:34px;height:34px}.bar nav{gap:0}.bar nav a{padding:6px 5px;font-size:.78rem}}
+
+/* timelines: work experience and projects, newest first */
+.timeline{list-style:none;margin:0;padding:0 0 0 40px;position:relative}
+.timeline::before{content:"";position:absolute;left:12px;top:22px;bottom:30px;width:2px;background:linear-gradient(180deg,var(--role),color-mix(in srgb,var(--role) 10%,transparent))}
+.timeline>li{position:relative;margin-bottom:24px;--tint:#F2A7C3}
+.timeline>li::before{content:"";position:absolute;left:-40px;top:32px;width:26px;height:26px;border-radius:50%;border:2px solid var(--page);
+  background:radial-gradient(circle at 30% 26%,#fff 0 9%,transparent 11%),conic-gradient(from 30deg,var(--tint),#BFE3FF,#F6C6DC,#FFF3B0,var(--tint));
+  box-shadow:inset 0 0 8px rgba(255,255,255,.8),0 4px 14px -4px color-mix(in srgb,var(--tint) 70%,transparent)}
+.timeline>li:first-child::before{outline:4px solid color-mix(in srgb,var(--role) 24%,transparent)}
+.jc{padding:30px 34px}
+.jc h3{font:400 clamp(1.8rem,3vw,2.4rem)/1.08 var(--serif);margin:0}
+.jc .role{margin:8px 0 2px;color:var(--role);font-weight:500;font-size:1.03rem;line-height:1.4}
+.jc .loc{margin:0 0 18px;color:var(--ink-2);font-size:.92rem}
+.jc p.b{margin:0 0 12px;max-width:64em;line-height:1.62}
+.jc p.b strong{font-weight:600}
+.stories{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.slbl{font-size:.86rem;color:var(--ink-2);margin-right:6px}
+.story{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 8px;border-radius:99px;background:var(--chip);border:1px solid var(--glass-line);cursor:pointer;font-size:.9rem;font-weight:500;transition:transform .25s}
+.story:hover{transform:translateY(-2px)}
+.mini2{display:block;flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 26%,#fff 0 9%,transparent 11%),conic-gradient(from 30deg,var(--tint),#BFE3FF,#F6C6DC,#FFF3B0,var(--tint));box-shadow:inset 0 0 6px rgba(255,255,255,.8)}
+.story .dot{width:6px;height:6px;border-radius:50%;background:transparent}
+.story.seen .dot{background:var(--accent)}
+.timeline .card.feature{width:100%}
+@media (max-width:560px){.timeline{padding-left:30px}.timeline::before{left:7px}.timeline>li::before{left:-30px;width:20px;height:20px;top:34px}.jc{padding:24px 22px}}
+
+/* skills and languages */
+.skills{padding:30px 32px;margin-bottom:22px}
+.skills h3{margin:22px 0 12px;font-size:.92rem;font-weight:600;color:var(--ink-2)}
+.skills h3:first-child{margin-top:0}
+.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.tile{display:inline-flex;align-items:center;gap:11px;padding:10px 20px 10px 12px;border-radius:16px;background:var(--chip);border:1px solid var(--glass-line);font-weight:500}
+.tile svg{width:24px;height:24px;flex:none;display:block}
+.tile svg.b{fill:var(--ic)}
+.tile svg.b.lt{filter:brightness(.78) saturate(1.15)}
+.tile svg.l{fill:none;stroke:var(--role);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .tile svg.b.dk{fill:var(--ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tile svg.b.dk{fill:var(--ink)}}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:22px}
+.lang{padding:24px 28px;display:flex;flex-direction:column;gap:6px}
+.lang b{font:400 1.6rem/1.1 var(--serif)}
+.lang span{color:var(--ink-2)}
+.cw{padding:30px 34px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.cw h3{font:400 1.7rem/1.1 var(--serif);margin:0 0 20px;grid-column:1/-1}
+.cw h4{margin:0 0 6px;font:400 1.35rem/1.2 var(--serif)}
+.cw .col{padding-right:34px}
+.cw .col+.col{padding:0 0 0 34px;border-left:1px solid var(--line)}
+.cg{margin:16px 0 2px;font-size:.84rem;font-weight:600;color:var(--role)}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{padding:9px 0;border-top:1px solid var(--line);font-size:.96rem;line-height:1.4}
+.clist li:first-child{border-top:0}
+.clist.inv{margin-top:10px}
+.clist.inv li:first-child{border-top:1px solid var(--line)}
+@media (max-width:820px){.langs{grid-template-columns:1fr}.cw{grid-template-columns:1fr;padding:26px 22px}.cw .col{padding-right:0}.cw .col+.col{padding:22px 0 0;margin-top:22px;border-left:0;border-top:1px solid var(--line)}.skills{padding:24px 22px}}
+
+
+
+/* email panel inside the contact card */
+.epanel{margin-top:-6px;max-width:34em;border:1px solid rgba(234,244,226,.2);border-radius:20px;background:rgba(6,22,13,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:4px 20px 8px}
+.epanel[hidden]{display:none}
+.erow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid rgba(234,244,226,.14)}
+.erow:first-of-type{border-top:0}
+.etxt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.elbl{font-size:.82rem;color:rgba(234,244,226,.7)}
+.eaddr{color:#EAF4E2;font-weight:500;font-size:1.02rem;text-decoration:none;overflow-wrap:anywhere}
+.eaddr:hover{text-decoration:underline;text-underline-offset:4px}
+.eact{display:flex;gap:8px;flex:none}
+.ecopy,.egm{font:inherit;font-size:.86rem;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid rgba(234,244,226,.5);background:transparent;color:#EAF4E2;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.ecopy:hover,.egm:hover{background:#EAF4E2;color:#0F2A1A}
+.enote{margin:0;min-height:1.2em;padding:0 0 6px;font-size:.82rem;color:rgba(234,244,226,.75)}
+@media (max-width:520px){.erow{flex-direction:column;align-items:flex-start;gap:10px}}
+
+/* links list in the story drawer */
+.dh{margin:22px 0 6px;font-size:.88rem;font-weight:600;color:var(--ink-2)}
+.dlinks{list-style:none;margin:0;padding:0}
+.dlinks li{border-top:1px solid var(--line)}
+.dlinks a{display:block;padding:10px 0;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.35}
+.dlinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.dlinks a::after{content:" \2197";color:var(--ink-2)}
+.loc a{color:inherit;text-underline-offset:3px}
+
+/* education, honors, earlier experience */
+.cw.inl{padding:22px 0 0;margin-top:18px;border-top:1px solid var(--line)}
+.cw.inl .col+.col{padding-left:34px}
+@media (max-width:820px){.cw.inl .col+.col{padding:22px 0 0;margin-top:22px}}
+.honors-card{padding:28px 32px;margin-top:22px}
+.honors-card h3{font:400 1.7rem/1.1 var(--serif);margin:0 0 8px}
+.honors{list-style:none;margin:0;padding:0}
+.honors li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;padding:15px 0;border-top:1px solid var(--line)}
+.honors li:first-child{border-top:0}
+.honors b{font-weight:600}
+.honors span{display:block;color:var(--ink-2);font-size:.92rem;margin-top:2px}
+.honors p{margin:7px 0 0;font-size:.95rem;line-height:1.55;max-width:60em}
+.honors time{color:var(--ink-2);font-size:.9rem;white-space:nowrap}
+.timeline + .honors-card{margin-top:24px;margin-left:40px}
+@media (max-width:560px){.timeline + .honors-card{margin-left:30px}}
+a.story{text-decoration:none;color:inherit}
+@media (max-width:640px){.honors li{grid-template-columns:1fr}.honors-card{padding:24px 22px}}
+
+/* screenshots and viewer */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 4px}
+.shot{display:block;padding:0;border:1px solid var(--glass-line);border-radius:14px;overflow:hidden;background:var(--chip);cursor:zoom-in;text-align:left;color:inherit;font:inherit;transition:transform .25s,box-shadow .25s}
+.shot:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(24,60,30,.6)}
+.shot img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:center top;background:#EFF3E8}
+.shot span{display:block;padding:8px 11px 10px;font-size:.82rem;line-height:1.35;color:var(--ink-2)}
+.dshots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start;margin:0 0 22px}
+.dshots .shot img{aspect-ratio:auto;height:auto}
+.lb{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:rgba(8,20,14,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1500px,94vw);text-align:center}
+.lb img{display:block;max-width:100%;max-height:78vh;margin:0 auto;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#fff}
+.lb figcaption{margin-top:14px;color:#EAF4E2;font-size:.95rem;line-height:1.45;max-width:46em;margin-inline:auto}
+.lbx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(234,244,226,.5);background:rgba(8,20,14,.4);color:#EAF4E2;font-size:1.5rem;line-height:1;cursor:pointer}
+@media (max-width:560px){.shots{grid-template-columns:1fr}}
+
+/* work-sample tabs and phone video */
+.wtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.wtab{padding:8px 16px;border-radius:99px;border:1px solid var(--glass-line);background:var(--chip);color:inherit;font:inherit;font-weight:500;font-size:.9rem;cursor:pointer;transition:background .2s,color .2s}
+.wtab[aria-selected="true"]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+[role="tabpanel"][hidden]{display:none}
+.gamebox{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;align-items:start}
+.phone{margin:0}
+.phone video{display:block;width:100%;height:auto;border-radius:24px;background:#111;border:1px solid var(--glass-line);box-shadow:0 16px 36px -18px rgba(24,60,30,.55)}
+.phone figcaption{padding:8px 4px 0;font-size:.82rem;color:var(--ink-2);text-align:center}
+.shots.g .shot img{aspect-ratio:16/9}
+.shots.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots.one{grid-template-columns:minmax(0,640px)}
+.shots.one .shot img{aspect-ratio:auto;height:auto}
+.shots.s3 .shot img{aspect-ratio:16/10}
+.dshots .phone{max-width:230px;margin:0 auto 4px}
+@media (max-width:640px){.gamebox{grid-template-columns:1fr}.phone{max-width:230px;margin:0 auto}.shots.s3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* collapsible work samples */
+.samplebtn{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin:18px 0 0;padding:14px 18px;border-radius:16px;border:1px solid var(--glass-line);background:var(--chip);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.samplebtn:hover{background:var(--hover)}
+.samplebtn b{display:block;font-weight:600}
+.samplebtn small{display:block;margin-top:2px;color:var(--ink-2);font-size:.86rem;line-height:1.35}
+.samplebtn .chev{flex:none;width:10px;height:10px;margin-right:4px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .25s}
+.samplebtn[aria-expanded="true"] .chev{transform:rotate(-135deg)}
+#samples{margin-top:16px}
+#samples[hidden]{display:none}
+
+/* sound toggle */
+.sound{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0}
+.sound .stxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sound svg{width:19px;height:19px;flex:none;fill:currentColor}
+.sound .wv,.sound .sl{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sound .sl{display:none}
+.sound.off .wv{display:none}
+.sound.off .sl{display:block}
+
+/* story panel opened from a bubble slides in from the left, so the bubbles and their effects stay visible */
+.drawer.left{right:auto;left:0;border-left:0;border-right:1px solid rgba(255,255,255,.5);transform:translateX(-102%);box-shadow:20px 0 60px rgba(10,25,16,.18)}
+.drawer.left.open{transform:none}
+.scrim.light{background:rgba(10,25,16,.06);pointer-events:none}
+@media (max-width:760px){.drawer.left{left:0;right:0;border-right:0;border-left:0;transform:translateY(102%)}.drawer.left.open{transform:none}}
+
+/* one-line hint */
+.poptip{display:flex;align-items:center;gap:9px;margin:0;font-size:.9rem;letter-spacing:.005em;pointer-events:none}
+.poptip i{flex:none;position:relative;width:15px;height:15px;border-radius:50%;border:1.5px solid currentColor;opacity:.85}
+.poptip i::after{content:"";position:absolute;left:3px;top:2.5px;width:4px;height:3px;border-radius:50%;background:currentColor;opacity:.8;transform:rotate(-30deg)}
+.poptip.dt{position:absolute;z-index:6;right:clamp(20px,4vw,48px);top:calc(68px + env(safe-area-inset-top,0px));color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.poptip.mb{display:none}
+@media (max-width:760px){.poptip.dt{display:none}.poptip.mb{display:flex;margin-top:12px;color:var(--ink-2)}}
+
+/* closing quote */
+.quote{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,5vw,48px) clamp(44px,7vw,84px);text-align:center}
+.quote .orb2{margin:0 auto 22px;width:34px;height:34px}
+.quote blockquote{margin:0}
+.quote p{margin:0;font:400 clamp(1.8rem,3.8vw,3rem)/1.16 var(--serif);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+
+/* stories made of separate entries, such as the two hackathons */
+.dsecs{margin:0 0 6px}
+.dsec{padding:22px 0;border-top:1px solid var(--line)}
+.dsec:first-child{border-top:0;padding-top:6px}
+.dsec h3{font:400 1.65rem/1.1 var(--serif);margin:0 0 5px}
+.dmeta{margin:0 0 12px;color:var(--ink-2);font-size:.93rem}
+.dbadge{margin:0 0 12px;font-size:.95rem}
+.dbadge b{display:inline-block;margin-right:9px;padding:3px 11px;border-radius:99px;background:var(--chip);border:1px solid var(--glass-line);font-weight:600;font-size:.82rem}
+.dsec ul{margin:0 0 10px;padding-left:1.1em}
+.dsec li{margin-bottom:8px}
+.dsl{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.dsl a{color:var(--ink);text-underline-offset:4px;font-size:.93rem}
+.dsl a::after{content:" \2197";color:var(--ink-2)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .drawer,.scrim{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="name" href="#hero" aria-label="Kelly Zheng, back to top"><span class="mini-avatar"><img width="160" height="160" alt="" src="assets/img-01-b1f37784.webp"></span>Kelly Zheng</a>
+  <nav aria-label="Primary">
+    <a href="#experience">Experience</a><a href="#projects">Projects</a><a class="opt" href="#education">Education</a><a class="opt" href="#skills">Skills</a><a href="#contact">Contact</a>
+    <button class="sound" id="sound" type="button" aria-pressed="true" title="Music and sound effects start with your first click"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z"/><path class="wv" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="sl" d="M15 9.5l5 5M20 9.5l-5 5"/></svg><span class="stxt">Sound on</span></button>
+  </nav>
+</header>
+
+<section class="hero" id="hero" aria-label="Introduction">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="labels"></div>
+  <p class="poptip dt"><i aria-hidden="true"></i>Pop a bubble to learn more, refresh to restart.</p>
+
+  <div class="copy">
+    <h1>I turn emerging AI into products people actually use.</h1>
+    <div class="intro">
+      <p class="lede">Stanford student in Computer Science (AI track) and Economics, interested in product management, entrepreneurship, and consulting.</p>
+      <p>I’m passionate about designing and creating products and solutions that bring tangible positive impact to different communities.</p>
+      <p>Right now, I’m especially into world models, spatial intelligence, consumer products, travel-itinerary booking, and edutainment.</p>
+    </div>
+    <p class="poptip mb"><i aria-hidden="true"></i>Pop a bubble to learn more, refresh to restart.</p>
+  </div>
+</section>
+
+<div class="fringeWrap">
+  <svg class="fringe" id="fringe" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+</div>
+<div class="page">
+  <div class="deco d1" aria-hidden="true"></div><div class="deco d2" aria-hidden="true"></div><div class="deco d3" aria-hidden="true"></div><div class="deco d4" aria-hidden="true"></div><div class="deco d5" aria-hidden="true"></div>
+
+<main>
+  <section class="wrap" id="experience" aria-labelledby="expH">
+    <h2 class="sec" id="expH">Work experience</h2>
+    <ol class="timeline">
+      <li style="--tint:#F2A7C3">
+        <article class="glass jc">
+          <h3>Manycore Tech</h3>
+          <p class="role">AI Product Manager Intern, 3D Gaussian Splatting and World Model (June 2026 – September 2026)</p>
+          <p class="loc">Spatial Intelligence Core Lab, Hangzhou, China</p>
+          <p class="b">Spearheaded the 0-to-1 productization of an interactive web showcase for image-to-3DGS and mesh reconstruction, streamlining asset generation to <strong>under 60 seconds per model</strong>, accelerating internal R&amp;D prototyping cycles and enabling public web deployment.</p>
+          <p class="b">Authored PRDs exploring consumer-grade spatial AI market fit, and designed engagement loops and asynchronous feedback mechanics that masked heavy 3D generation load times, mitigating user drop-off across consumer workflows.</p>
+          <p class="b">Architected a client-ready 3D edutainment game beta targeting <strong>5–10 minute daily micro-learning loops</strong>, running <strong>50+ playtest sessions across 10+ users</strong> to validate spatial asset collection mechanics and post-session knowledge retention.</p>
+          <p class="b">Led a spatial world model PM masterclass for <strong>100+ attendees</strong> at Zhejiang University and mentored <strong>10 cross-functional teams (50+ builders)</strong> across hardware and software tracks, steering 100% of teams to deliver functional mini PRDs.</p>
+          <button class="samplebtn" type="button" id="samplesBtn" aria-expanded="false" aria-controls="samples">
+            <span><b id="samplesLbl">View work samples</b><small>Image-to-3D web showcase screenshots, the Loop game video, slides, and scenes, and a photo from the PM masterclass</small></span>
+            <i class="chev" aria-hidden="true"></i>
+          </button>
+          <div id="samples" hidden>
+          <div class="wtabs" role="tablist" aria-label="Work samples">
+            <button class="wtab" role="tab" type="button" id="tab-show" aria-selected="true" aria-controls="panel-show">Image-to-3D web showcase</button>
+            <button class="wtab" role="tab" type="button" id="tab-game" aria-selected="false" aria-controls="panel-game" tabindex="-1">Edutainment game, Loop</button>
+            <button class="wtab" role="tab" type="button" id="tab-pm" aria-selected="false" aria-controls="panel-pm" tabindex="-1">PM masterclass</button>
+          </div>
+          <div role="tabpanel" id="panel-show" aria-labelledby="tab-show"><div class="shots" id="expShots"></div></div>
+          <div role="tabpanel" id="panel-game" aria-labelledby="tab-game" hidden>
+            <div class="gamebox">
+              <figure class="phone"><video id="gameVid" muted loop playsinline preload="metadata" aria-label="Gameplay recording of Loop"></video><figcaption>Gameplay recording</figcaption></figure>
+              <div class="shots g" id="gameShots"></div>
+            </div>
+            <p class="slbl" style="margin:18px 0 8px">Game scenes</p>
+            <div class="shots s3" id="sceneShots"></div>
+          </div>
+          <div role="tabpanel" id="panel-pm" aria-labelledby="tab-pm" hidden><div class="shots one" id="pmShots"></div></div>
+          </div>
+          <div class="stories"><span class="slbl">Open the story</span>
+            <button class="story" type="button" data-open="0" style="--tint:#F2A7C3"><span class="mini2"></span>Image-to-3D web showcase<i class="dot"></i></button>
+            <button class="story" type="button" data-open="1" style="--tint:#F4D679"><span class="mini2"></span>Edutainment game beta<i class="dot"></i></button>
+            <button class="story" type="button" data-open="2" style="--tint:#9CD3F0"><span class="mini2"></span>PM masterclass<i class="dot"></i></button>
+          </div>
+        </article>
+      </li>
+      <li style="--tint:#F6C177">
+        <article class="glass jc">
+          <h3>Affiliated Stanford Entrepreneurial Students (ASES)</h3>
+          <p class="role">VC3 and Summit Organizer (January 2026 – April 2026)</p>
+          <p class="loc">Stanford University</p>
+          <p class="b"><strong>VC3 and Breakthrough:</strong> connected <strong>30+ early-stage startups with 15+ top-tier VC firms</strong> to facilitate direct mentorship and pitch refinement.</p>
+          <p class="b"><strong>Summit:</strong> coordinated global programming and logistics for a premier international entrepreneurship conference.</p>
+        </article>
+      </li>
+      <li style="--tint:#8FD9B6">
+        <article class="glass jc">
+          <h3>AP Solution: Web and Software Company</h3>
+          <p class="role">Software Engineering Intern (April 2025 – May 2025)</p>
+          <p class="loc">Saipan, MP, U.S.A.</p>
+          <p class="b">Architected user authentication, profile state management, and saved-item bookmarking modules for a travel and hotel booking web application, establishing the foundational conversion funnel for direct reservations.</p>
+          <p class="b">Implemented responsive UI components integrated with AWS backend services, and streamlined data schema serialization and session handling to ensure <strong>sub-second UI state updates and zero authentication failures</strong> during staging validation.</p>
+        </article>
+      </li>
+          <li style="--tint:#9CD3F0">
+        <article class="glass jc">
+          <h3>4-H Marianas True Leaders in Equity Project</h3>
+          <p class="role">Founder and Founding Overall Lead (November 2022 – November 2024)</p>
+          <p class="loc">Saipan, Northern Mariana Islands</p>
+          <p class="b">Worked with a teammate and our advisor to interview stakeholders across the state and identify key equity issues. That research became the foundation of the project.</p>
+          <p class="b">Our team became the <strong>first from our state to present at the National 4-H True Leaders in Equity Conference</strong>, on a scholarship. I presented our Community Action Plan for youth with disabilities, which received national recognition and secured <strong>$1,000 in funding</strong>.</p>
+          <p class="b">Built on that success to establish our state’s TLEI Equity Project, leading a <strong>team of 50+ members</strong>. We surveyed students in <strong>7+ local middle and high schools</strong>, interviewed youth with disabilities, and created disability awareness videos that reached <strong>3,500+ accounts</strong>. Our end survey showed greater inclusion among youth with disabilities, their parents, and counselors.</p>
+          <p class="b">Collaborated with the State Public School Disability Program Director and the State Hospital’s Maternal, Infant, Child and Adolescent Health Programs to integrate and improve programming, expanding our impact on disability inclusion and awareness.</p>
+          <div class="stories"><span class="slbl">Read more</span>
+            <a class="story" href="https://www.saipantribune.com/news/local/4-h-marianas-makes-impact-on-community-members-with-disabilities/article_bf417400-4fc7-11ef-94a5-8bf006efc1da.html" target="_blank" rel="noopener noreferrer" style="--tint:#9CD3F0"><span class="mini2"></span>Saipan Tribune: 4-H Marianas makes impact on community members with disabilities</a>
+          </div>
+        </article>
+      </li>
+    </ol>
+    <div class="glass honors-card">
+      <h3>Earlier experience</h3>
+      <ul class="honors">
+        <li><div><b>Researcher, Pioneer Academics</b><span>Internship, remote</span><p>Through the Pioneer Academics Research Program, attended college-level lectures on research methodologies, cybersecurity, and machine learning. Under the mentorship of a university professor, started an independent research project on cybersecurity.</p></div><time>May 2024 – August 2024</time></li>
+        <li><div><b>Academic Tutor, CNMI Public School System</b><span>High Dosage Tutor Intern, Saipan</span><p>Provided one-on-one tutoring in math and English to <strong>20+ elementary students</strong>, working closely with teachers to create and adapt personalized lesson plans. By the end of the term, all students showed measurable improvement in their official STARS testing scores.</p></div><time>June 2022 – July 2022</time></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="projects" aria-labelledby="prH">
+    <h2 class="sec" id="prH">Projects</h2>
+    <p class="sub">Open any project for the full story.</p>
+    <ol class="timeline" id="projList"></ol>
+  </section>
+
+  <section class="wrap" id="education" aria-labelledby="eduH">
+    <h2 class="sec" id="eduH">Education and honors</h2>
+    <p class="sub">Where I study, what I have studied, and the recognition behind the work.</p>
+    <ol class="timeline">
+      <li style="--tint:#F2A7C3">
+        <article class="glass jc">
+          <h3>Stanford University</h3>
+          <p class="role">Bachelor of Science, Computer Science (AI) and Economics Minor (since 2025)</p>
+          <p class="loc">QuestBridge National Match Scholar and Gates Scholar</p>
+          <div class="cw inl">
+            <div class="col">
+              <h4>Coursework</h4>
+              <p class="cg">Computer science</p>
+              <ul class="clist"><li>Programming Abstractions (C++)</li><li>Computer Organization and Systems (C and x86-64 assembly)</li><li>Operating Systems Principles</li><li>Human-Centered AI</li><li>Information Science and Engineering</li></ul>
+              <p class="cg">Mathematics</p>
+              <ul class="clist"><li>Mathematical Foundations of Computing</li><li>Linear Algebra and Multivariable Calculus</li><li>Introduction to Probability for Computer Scientists</li></ul>
+              <p class="cg">Economics</p>
+              <ul class="clist"><li>Economic Analysis I</li><li>Principles of Economics</li></ul>
+            </div>
+            <div class="col">
+              <h4>Activities and societies</h4>
+              <ul class="clist inv"><li>Affiliated Stanford Entrepreneurial Students: organizer for VC3, Summit, and Breakthrough</li><li>Association for Computing Machinery (ACM)</li><li>Stanford Women in Tech Entrepreneurship</li><li>Stanford Women in Computer Science</li><li>Stanford Women in Business</li><li>Business Association of Stanford Entrepreneurial Students (BASES)</li><li>BASES Hacker Hours</li><li>Stanford AI Club</li></ul>
+            </div>
+          </div>
+        </article>
+      </li>
+      <li style="--tint:#8FD9B6">
+        <article class="glass jc">
+          <h3>Zhejiang University</h3>
+          <p class="role">ZIERIP Sustainable Development Through Intelligent Technology Program, ZJU School of Software Technology (June 2026 – July 2026)</p>
+          <p class="loc">Hangzhou and Ningbo, China</p>
+          <p class="b">Completed an intensive summer program alongside an international cohort from top global universities. Explored ML inference at scale, LLM applications, human-robot interaction, and data security.</p>
+          <p class="cg" style="margin-top:14px">Company tours</p>
+          <div class="chips"><span>Alibaba</span><span>Ant Group</span><span>Deep Robotics</span><span>Unitree Robotics (Yushu)</span><span>Manycore Tech</span><span>Geely Automobile Research Institute</span><span>Merit Interactive (Getui)</span><span>Ningbo Zhoushan Port</span><span>Ningbo Iron &amp; Steel</span><span>Joyson Electronics</span><span>Jiangfeng Electrics</span></div>
+        </article>
+      </li>
+      <li style="--tint:#F6C177">
+        <article class="glass jc">
+          <h3>Marianas High School</h3>
+          <p class="role">High School Diploma</p>
+          <p class="loc">Saipan, Northern Mariana Islands</p>
+          <p class="b">CodeConnect Founding President. Founding Officer of SOAR (STEM Opportunities Outreach Organizations). Vice President of the National Speech and Debate chapter. Student Council Public Relations Officer. Math League.</p>
+        </article>
+      </li>
+    </ol>
+    <div class="glass honors-card">
+      <h3>Honors and awards</h3>
+      <ul class="honors">
+        <li><div><b>Top 10 finalist, Manycore Spatial Intelligence Hackathon</b><span>Spatial Open Track, for SenWay</span></div><time>August 2026</time></li>
+        <li><div><b>Best Use of PixVerse Models</b><span>GMI Studio x PixVerse Hackathon</span></div><time>January 2026</time></li>
+        <li><div><b>Congressional App Challenge Winner</b><span>Office of Congressman Gregorio Kilili Sablan, for Neni. Led a team of four as team captain.</span></div><time>December 2024</time></li>
+        <li><div><b>National STEM Festival Finalist</b><span>EXPLR, Tech for Good category</span></div><time>November 2024</time></li>
+        <li><div><b>Quest for Excellence USA Award</b><span>QuestBridge</span></div><time>June 2024</time></li>
+        <li><div><b>QuestBridge National Match Scholar and Gates Scholar</b><span>Scholarships</span></div><time></time></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="skills" aria-labelledby="skH">
+    <h2 class="sec" id="skH">Skills and languages</h2>
+    <p class="sub">What I build with, how I work on product, and the languages I work in.</p>
+    <div class="glass skills" id="skillGroups"></div>
+    <div class="langs">
+      <div class="glass lang"><b>🇺🇸 English</b><span>Native</span></div>
+      <div class="glass lang"><b>🇨🇳 Mandarin Chinese 中文</b><span>Bilingual proficiency</span></div>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact" aria-labelledby="cH">
+    <div class="cbox glass">
+      <div class="ctext">
+        <h2 id="cH">If your team ships products at the edge of AI, I would like to hear about it.</h2>
+        <div class="btns">
+          <button class="btn" type="button" id="emailBtn" aria-expanded="false" aria-controls="emailPanel">Email Kelly</button>
+          <a class="btn alt" href="https://linkedin.com/in/kellyzheng915" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+        <div class="epanel" id="emailPanel" hidden>
+          <div class="erow">
+            <div class="etxt"><span class="elbl">Career and professional</span><a class="eaddr" href="mailto:zhengkelly915@gmail.com">zhengkelly915@gmail.com</a></div>
+            <div class="eact"><button type="button" class="ecopy" data-copy="zhengkelly915@gmail.com">Copy</button><a class="egm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zhengkelly915@gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a></div>
+          </div>
+          <div class="erow">
+            <div class="etxt"><span class="elbl">Stanford University</span><a class="eaddr" href="mailto:zkelly@stanford.edu">zkelly@stanford.edu</a></div>
+            <div class="eact"><button type="button" class="ecopy" data-copy="zkelly@stanford.edu">Copy</button><a class="egm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zkelly@stanford.edu" target="_blank" rel="noopener noreferrer">Gmail</a></div>
+          </div>
+          <p class="enote" id="copyNote" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="cphoto"><img width="640" height="800" alt="Kelly Zheng in a black blazer, arms crossed, under the Stanford arches" src="assets/img-02-f663d4ae.webp"></div>
+    </div>
+  </section>
+</main>
+<aside class="quote" aria-label="Closing quote">
+  <span class="orb2" style="--tint:#F2A7C3" aria-hidden="true"></span>
+  <blockquote><p>Be open, be curious, be optimistic. You are what you dare to dream.</p></blockquote>
+</aside>
+<footer>© 2026 Kelly Zheng. All rights reserved.</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <button class="close" id="dClose" type="button" aria-label="Close project">×</button>
+  <div class="orb" id="dOrb"></div>
+  <p class="where" id="dWhere"></p>
+  <h2 id="dTitle"></h2>
+  <p class="org" id="dOrg"></p>
+  <dl class="stats" id="dStats"></dl>
+  <ul class="did" id="dDid"></ul>
+  <div class="dsecs" id="dSecs" hidden></div>
+  <div class="dshots" id="dShots" hidden></div>
+  <p class="tags" id="dTags"></p>
+  <p class="dh" id="dLinksH" hidden>Links</p>
+  <ul class="dlinks" id="dLinks" hidden></ul>
+</aside>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+  <button class="lbx" id="lbClose" type="button" aria-label="Close screenshot">×</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+"use strict";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+
+/* ---------- Content ---------- */
+const P = [
+  { id:"splat", short:"3D splatting", place:"Hangzhou", tint:"#F2A7C3", fx:"splat",
+    title:"Image-to-3D web showcase", org:"AI Product Manager Intern, Manycore Tech",
+    result:"Took image-to-3D reconstruction from research demo to public web product, under 60 seconds per model.",
+    stats:[["<60s","to generate each 3D model"],["0 to 1","productized for public web"]],
+    did:[`Led productization of an interactive web showcase for image-to-3D Gaussian Splatting and mesh reconstruction.`,
+         `Wrote PRDs on where consumer-grade spatial AI fits the market.`,
+         `Designed engagement loops and asynchronous feedback that mask heavy 3D generation time and reduce drop-off.`],
+    tags:"3D Gaussian Splatting, PRDs, consumer AI, product strategy",
+    shots:["run","ws","coll","share"] },
+  { id:"edu", short:"Edutainment game", place:"Hangzhou", tint:"#F4D679", fx:"edu",
+    title:"Spatial edutainment game beta", org:"AI Product Manager Intern, Manycore Tech",
+    result:"Client-ready 3D learning game built for 5 to 10 minute daily loops, tested across 50+ sessions.",
+    stats:[["50+","playtest sessions"],["10+","users tested"],["5–10 min","daily learning loop"]],
+    did:[`Architected a 3D edutainment game beta around bite-sized daily micro-learning.`,
+         `Ran playtests to validate spatial asset-collection mechanics and post-session knowledge retention.`],
+    tags:"Game design, user research, retention, 3D assets",
+    video:true, shots:["g1","g2","g3","g4","g5","g6","gm1","gm2","gm3","gm4","gm5","gm6"] },
+  { id:"class", short:"PM masterclass", place:"Hangzhou", tint:"#9CD3F0", fx:"class",
+    title:"PM masterclass on spatial world models", org:"Zhejiang University",
+    result:"Taught PM fundamentals to 100+ attendees and got every mentored team to a working mini PRD.",
+    stats:[["100+","attendees"],["10","teams mentored"],["100%","delivered mini PRDs"]],
+    did:[`Led a product management (PM) masterclass on spatial world models at Zhejiang University.`,
+         `Mentored 10 cross-functional teams, 50+ builders across hardware and software tracks.`],
+    tags:"Teaching, mentorship, product management, world models",
+    shots:["pm1"] },
+  { id:"neni", short:"Neni", place:"Saipan", tint:"#F6B8D2", fx:"neni",
+    title:"Neni, Chamorro language revitalization", org:"Team captain and iOS engineer, January 2024 to present",
+    result:"Offline-first iOS app that turns a camera view into vocabulary flashcards. Congressional App Challenge winner.",
+    stats:[["Winner","Congressional App Challenge, shown at the U.S. Capitol"],["Finalist","National STEM Festival, Tech for Good category"],["1,000+","elementary students in the pilot target"]],
+    did:[`Built an offline-first iOS app with on-device CoreML object recognition that turns live camera captures into interactive flashcards.`,
+         `Designed gamified audio-visual learning with traditional cultural soundtracks, reward scoring, and spaced flashcard games.`,
+         `Reached 100% offline completion across 20+ beta student testers, then led a district partnership to scale toward a regional pilot.`,
+         `As team captain, led three other programmers (Jedric Aniciete, Mai Peters, and Yu Ling Chai) to build Neni, a children’s mobile game app, and was named the 2024 Congressional App Challenge winner for the Northern Mariana Islands’ at-large district.`],
+    tags:"Swift, CreateML, CoreML, offline-first, language revitalization",
+    refs:[{t:"2024 Congressional App Challenge winner page",u:"https://www.congressionalappchallenge.us/24-mp00/"},{t:"Office of Rep. King-Hinds: winners in Washington",u:"https://king-hinds.house.gov/media/newsletters/congressional-app-challenge-winners"},{t:"Marianas Variety: PSS STEM showcase",u:"https://www.mvariety.com/news/local/pss-showcases-students-stem-achievements/article_01f02100-e6af-4f46-b849-daf14fd9cd9d.html"}] },
+  { id:"senway", short:"SenWay", place:"Hangzhou", tint:"#8FD9B6", fx:"senway",
+    title:"SenWay, spatial navigation co‑pilot", org:"Manycore Spatial Intelligence Hackathon, Top 10 finalist",
+    result:"Navigation for visually impaired users with no LiDAR and no pre-scanned maps.",
+    stats:[["Top 10","of 100+ teams"],["20 cm","metric occupancy grid"]],
+    did:[`Co-created a zero-infrastructure mobility system that fuses monocular RGB, IMU, and depth estimation into a metric occupancy grid.`,
+         `Architected the multimodal navigation UX and voice engine, pairing GPS routing with VLM and OCR signage recognition.`,
+         `Designed silence-as-safe audio alerts to keep cognitive load low during real-time obstacle avoidance.`],
+    tags:"Accessibility, spatial AI, multimodal UX, computer vision" },
+  { id:"hack", short:"Hackathons", place:"Palo Alto", where:"Hackathons", tint:"#F6C177", fx:"hack",
+    title:"Hackathons", org:"Two builds, each its own project",
+    result:"A generative video showcase that won Best Use of PixVerse Models, and a multilingual voice AI booking agent.",
+    stats:[], did:[],
+    tags:"Gemini, speech and translation APIs, generative video, storytelling",
+    sections:[
+      { title:"Generative video engine prototype", meta:"GMI Studio x PixVerse Hackathon at SIGNAL ’26, January 17, 2026",
+        badge:["Winner","Best Use of PixVerse Models, among 19 teams"],
+        did:[`Designed the product narrative and target audience framing for a multi-scene showcase highlighting PixVerse model capabilities.`,
+             `Structured prompt conditioning and scene transitions to maximize viewer engagement under a rapid hackathon turnaround.`,
+             `Held in San Francisco and online as the opening event of GMI’s SIGNAL ’26 launch.`],
+        refs:[{t:"Hackathon page on Devpost",u:"https://signal26.devpost.com/"},{t:"Event page on Luma",u:"https://luma.com/i11seij9"}] },
+      { title:"MARS, multilingual agentic reservation system", meta:"Gemini x Stanford Hackathon, November 2025",
+        badge:["Built","End-to-end voice AI reservation agent"],
+        did:[`Developed an end-to-end voice AI reservation agent using Gemini LLM orchestration, bridging live audio streams, intent parsing, and transactional booking APIs under low-latency round-trip constraints.`,
+             `Integrated speech recognition and translation APIs to handle live caller input and automate reservation booking workflows.`],
+        refs:[{t:"Watch the MARS demo on YouTube",u:"https://www.youtube.com/watch?v=Zzn1zjy8lpM"}] }
+    ] },
+  
+  { id:"stanford", short:"Stanford CS + Econ", place:"Palo Alto", where:"Education", tint:"#C0394D", fx:"stanford",
+    title:"Stanford: Computer Science (AI) and Economics", org:"Stanford University, Bachelor of Science with a minor in Economics",
+    result:"Technical depth in AI and systems, paired with the economics and entrepreneurship training to ship things people want.",
+    stats:[["CS (AI)","computer science, AI track"],["Economics","minor"],["ASES","organizer for VC3, Summit, and Breakthrough"]],
+    did:[`Studying computer science on the AI track, with coursework in programming abstractions, computer organization and systems, and information science and engineering.`,
+         `Minoring in Economics, with economic analysis and the principles of economics.`,
+         `Building products alongside coursework through hackathons and organizations such as ACM, BASES, and the Stanford AI Club.`,
+         `Organized VC3 and Summit with Affiliated Stanford Entrepreneurial Students, connecting 30+ early-stage startups with 15+ venture firms.`],
+    tags:"AI, systems, economics, entrepreneurship" },
+  { id:"gates", short:"Gates Scholar", place:"Palo Alto", where:"Honors", tint:"#F4B942", fx:"gates",
+    title:"Gates Scholar and award winner", org:"QuestBridge National Match Scholar and Gates Scholar",
+    result:"Scholarships and awards from QuestBridge, the U.S. Congress, and national and hackathon competitions.",
+    stats:[["Scholar","QuestBridge National Match and Gates"],["Winner","Congressional App Challenge, 2024"],["Top 10","Manycore Spatial Intelligence Hackathon"]],
+    did:[`Top 10 finalist, Manycore Spatial Intelligence Hackathon, Spatial Open Track (August 2026).`,
+         `Best Use of PixVerse Models, GMI Studio x PixVerse Hackathon (January 2026).`,
+         `Congressional App Challenge Winner, Office of Congressman Gregorio Kilili Sablan (December 2024).`,
+         `National STEM Festival Finalist, Tech for Good category (November 2024).`,
+         `Quest for Excellence USA Award, QuestBridge (June 2024).`],
+    tags:"Scholarships, awards, national recognition" }
+];
+
+/* ---------- Projects timeline (newest first) ---------- */
+const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const PR = [
+  Object.assign({}, P[4], { bi:4, date:"August 2026", where:"August 2026" }),
+  { bi:5, date:"January 2026", where:"January 2026", tint:"#F29BBE",
+    title:"Generative video engine prototype", org:"GMI Studio x PixVerse Hackathon at SIGNAL ’26, Best Use of PixVerse Models winner",
+    result:"A multi-scene showcase of PixVerse model capabilities, built on a rapid hackathon turnaround.",
+    stats:[["Winner","Best Use of PixVerse Models"],["19 teams","in the afternoon hackathon"]],
+    did:[`Designed the product narrative and target audience framing for a multi-scene showcase highlighting PixVerse model capabilities.`,
+         `Structured prompt conditioning and scene transitions to maximize viewer engagement under a rapid hackathon turnaround.`,
+         `Held on January 17, 2026 in San Francisco and online as the opening event of GMI’s SIGNAL ’26 launch.`],
+    tags:"Generative video, prompt design, product narrative, hackathon",
+    refs:[{t:"Hackathon page on Devpost",u:"https://signal26.devpost.com/"},{t:"Event page on Luma",u:"https://luma.com/i11seij9"}] },
+  { bi:5, date:"November 2025", where:"November 2025", tint:"#F6C177",
+    title:"MARS, multilingual agentic reservation system", org:"Gemini x Stanford Hackathon",
+    result:"An end-to-end voice AI agent that listens to a live caller and completes the reservation.",
+    stats:[["Voice AI","end-to-end reservation agent"],["Gemini","LLM orchestration for live calls"]],
+    did:[`Developed an end-to-end voice AI reservation agent using Gemini LLM orchestration, bridging live audio streams, intent parsing, and transactional booking APIs under low-latency round-trip constraints.`,
+         `Integrated speech recognition and translation APIs to handle live caller input and automate reservation booking workflows.`],
+    tags:"Gemini, speech recognition, translation, voice agents",
+    refs:[{t:"Watch the MARS demo on YouTube",u:"https://www.youtube.com/watch?v=Zzn1zjy8lpM"}] },
+  Object.assign({}, P[3], { bi:3, date:"January 2024 to present", where:"January 2024 to present" })
+];
+const projList = $("#projList");
+PR.forEach(x => {
+  const li = document.createElement("li"); li.style.setProperty("--tint", x.tint);
+  const b = document.createElement("button"); b.type = "button"; b.className = "card glass feature";
+  const stats = x.stats.slice(0,3).map(t => `<span><b>${esc(t[0])}</b><i>${esc(t[1])}</i></span>`).join("");
+  b.innerHTML = `<span class="main"><span class="chead"><span class="orb2"></span><span class="place">${x.date}</span></span>
+    <span class="ctitle">${x.title}</span><span class="corg">${x.org}</span><span class="cres">${x.result}</span>
+    <span class="copen"><span>Open the story</span><span class="plus" aria-hidden="true"></span><i class="dot" aria-hidden="true"></i></span></span>
+    <span class="cstats">${stats}</span>`;
+  b.addEventListener("click", () => { b.classList.add("seen"); openStory(x, b); if (x.bi != null) markSeen(x.bi); });
+  li.appendChild(b); projList.appendChild(li); x.row = b;
+  if (x.bi != null) (P[x.bi].links = P[x.bi].links || []).push(b);
+});
+
+/* stories linked from the experience timeline */
+document.querySelectorAll(".story[data-open]").forEach(btn => {
+  const i = +btn.dataset.open;
+  (P[i].links = P[i].links || []).push(btn);
+  btn.addEventListener("click", () => openDrawer(i, btn));
+});
+
+/* skills and languages, with real brand marks where they exist */
+(() => {
+const ICONS = {"Python":{"t":"b","p":"M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088","c":"#3776AB","l":0.167},"C++":{"t":"b","p":"M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z","c":"#00599C","l":0.095},"C":{"t":"b","p":"M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z","c":"#A8B9CC","l":0.474},"Swift":{"t":"b","p":"M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z","c":"#F05138","l":0.247},"Xcode":{"t":"b","p":"M19.06 5.3327c.4517-.1936.7744-.2581 1.097-.1936.5163.1291.7744.5163.968.7098.1936.3872.9034.7744 1.2261.8389.2581.0645.7098-.6453 1.0325-1.2906.3227-.5808.5163-1.3552.4517-1.5488-.0645-.1936-.968-.5808-1.1616-.5808-.1291 0-.3872.1291-.8389.0645-.4517-.0645-.9034-.5808-1.1616-.968-.4517-.6453-1.097-1.0325-1.6778-1.3552-.6453-.3227-1.3552-.5163-2.065-.6453-1.0325-.2581-2.065-.4517-3.0975-.3227-.5808.0645-1.2906.1291-1.8069.3227-.0645 0-.1936.1936-.0645.1936s.5808.0645.5808.0645-.5807.1292-.5807.2583c0 .1291.0645.1291.1291.1291.0645 0 1.4842-.0645 2.065 0 .6453.1291 1.3552.4517 1.8069 1.2261.7744 1.4197.4517 2.7749.2581 3.2266-.968 2.1295-8.6472 15.2294-9.0344 16.1328-.3873.9034-.5163 1.4842.5807 2.065s1.6778.3227 2.0005-.0645c.3872-.5163 7.0339-17.1654 9.2925-18.2624zm-3.6138 8.7117h1.5488c1.0325 0 1.2261.5163 1.2261.7098.0645.5163-.1936 1.1616-1.2261 1.1616h-.968l.7744 1.2906c.4517.7744.2581 1.1616 0 1.4197-.3872.3872-1.2261.3872-1.6778-.4517l-.9034-1.5488c-.6453 1.4197-1.2906 2.9684-2.065 4.7753h4.0009c1.9359 0 3.5492-1.6133 3.5492-3.5492V6.5588c-.0645-.1291-.1936-.0645-.2581 0-.3872.4517-1.4842 2.0004-4.001 7.4856zm-9.8087 8.0019h-.3227c-2.3231 0-4.1945-1.8714-4.1945-4.1945V7.0105c0-2.3231 1.8714-4.1945 4.1945-4.1945h9.3571c-.1936-.1936-.968-.5163-1.7423-.4517-.3227 0-.968.1291-1.3552-.1291-.3872-.3227-.3227-.5163-.9034-.5163H4.9277c-2.6458 0-4.7753 2.1295-4.7753 4.7753v11.7447c0 2.6458 2.1295 4.7753 4.4527 4.7108.6452 0 .8388-.5162 1.0324-.9034zM20.4152 6.9459v10.9058c0 2.3231-1.8714 4.1945-4.1945 4.1945H11.897s-.3872 1.0325.8389 1.0325h3.8719c2.6458 0 4.7753-2.1295 4.7753-4.7753V8.8173c.0646-.9034-.7098-1.4842-.9679-1.8714zm-18.5851.0646v10.8413c0 1.9359 1.6133 3.5492 3.5492 3.5492h.5808c0-.0645.7744-1.4197 2.4522-4.2591.1936-.3872.4517-.7744.7098-1.2261H4.4114c-.5808 0-.9034-.3872-.968-.7098-.1291-.5163.1936-1.1616.9034-1.1616h2.3877l3.033-5.2916s-.7098-1.2906-.9034-1.6133c-.2582-.4517-.1291-.9034.129-1.1615.3872-.3872 1.0325-.5808 1.6778.4517l.2581.3872.2581-.3872c.5808-.8389.968-.7744 1.2906-.7098.5163.1291.8389.7098.3872 1.6133L8.864 14.0444h1.3552c.4517-.7744.9034-1.5488 1.3552-2.3877-.0645-.3227-.1291-.7098-.0645-1.0325.0645-.5163.3227-.968.6453-1.3552l.3872.6453c1.2261-2.1295 2.1295-3.9364 2.3877-4.6463.1291-.3872.3227-1.1616.1291-1.8069H5.3794c-2.0005.0001-3.5493 1.6134-3.5493 3.5494zM4.605 17.7872c0-.0645.7744-1.4197.7744-1.4197 1.2261-.3227 1.8069.4517 1.8714.5163 0 0-.8389 1.4842-1.097 1.7423s-.5808.3227-.9034.2581c-.5164-.129-.839-.6453-.6454-1.097z","c":"#147EFB","l":0.22},"Git":{"t":"b","p":"M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z","c":"#F03C2E","l":0.22},"Linux and Unix":{"t":"b","p":"M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z","c":"#FCC624","l":0.612},"NumPy":{"t":"b","p":"M10.315 4.876L6.3048 2.8517l-4.401 2.1965 4.1186 2.0683zm1.8381.9277l4.2045 2.1223-4.3622 2.1906-4.125-2.0718zm5.6153-2.9213l4.3193 2.1658-3.863 1.9402-4.2131-2.1252zm-1.859-.9329L12.021 0 8.1742 1.9193l4.0068 2.0208zm-3.0401 16.7443V24l4.7107-2.3507-.0053-5.3085zm4.7037-4.2057l-.0052-5.2528-4.6985 2.3356v5.2546zm5.6553-.9845v5.327l-4.0178 2.0052-.0029-5.3028zm0-1.8626V6.4214l-4.0253 2.001.0034 5.2633zM11.2062 11.571L8.0333 9.9756v6.895s-3.8804-8.2564-4.2399-8.998c-.0463-.0957-.2371-.2007-.2858-.2262C2.8118 7.2812.773 6.2485.773 6.2485V18.43l2.8204 1.5076v-6.3674s3.8392 7.3775 3.878 7.458c.0389.0807.4245.8582.8362 1.1314.5485.363 2.8992 1.7766 2.8992 1.7766z","c":"#013243","l":0.027},"Claude":{"t":"b","p":"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z","c":"#D97757","l":0.286},"Gemini":{"t":"b","p":"M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81","c":"#8E75B2","l":0.217},"Confluence":{"t":"b","p":"M.87 18.257c-.248.382-.53.875-.763 1.245a.764.764 0 0 0 .255 1.04l4.965 3.054a.764.764 0 0 0 1.058-.26c.199-.332.454-.763.733-1.221 1.967-3.247 3.945-2.853 7.508-1.146l4.957 2.337a.764.764 0 0 0 1.028-.382l2.364-5.346a.764.764 0 0 0-.382-1 599.851 599.851 0 0 1-4.965-2.361C10.911 10.97 5.224 11.185.87 18.257zM23.131 5.743c.249-.405.531-.875.764-1.25a.764.764 0 0 0-.256-1.034L18.675.404a.764.764 0 0 0-1.058.26c-.195.335-.451.763-.734 1.225-1.966 3.246-3.945 2.85-7.508 1.146L4.437.694a.764.764 0 0 0-1.027.382L1.046 6.422a.764.764 0 0 0 .382 1c1.039.49 3.105 1.467 4.965 2.361 6.698 3.246 12.392 3.029 16.738-4.04z","c":"#172B4D","l":0.024},"Codex":{"t":"b","p":"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z","c":"#412991","l":0.048},"AWS":{"t":"b","p":"M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z","c":"#232F3E","l":0.027},"x86-64 assembly":{"t":"l","i":"<path d=\"M12 20v2\" /> <path d=\"M12 2v2\" /> <path d=\"M17 20v2\" /> <path d=\"M17 2v2\" /> <path d=\"M2 12h2\" /> <path d=\"M2 17h2\" /> <path d=\"M2 7h2\" /> <path d=\"M20 12h2\" /> <path d=\"M20 17h2\" /> <path d=\"M20 7h2\" /> <path d=\"M7 20v2\" /> <path d=\"M7 2v2\" /> <rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" /> <rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\" />"},"Java":{"t":"l","i":"<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />"},"PRD writing":{"t":"l","i":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />"},"KPI definition":{"t":"l","i":"<path d=\"m12 14 4-4\" /> <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />"},"Feature prioritization":{"t":"l","i":"<path d=\"M11 5h10\" /> <path d=\"M11 12h10\" /> <path d=\"M11 19h10\" /> <path d=\"M4 4h1v5\" /> <path d=\"M4 9h2\" /> <path d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\" />"},"A/B testing":{"t":"l","i":"<path d=\"M16 3h5v5\" /> <path d=\"M8 3H3v5\" /> <path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\" /> <path d=\"m15 9 6-6\" />"},"User research":{"t":"l","i":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />"},"Agile methodology":{"t":"l","i":"<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />"}};
+  const groups = [["Programming",["Python","C++","C","x86-64 assembly","Java","Swift"]],
+    ["Tools and platforms",["Git","Linux and Unix","NumPy","Xcode","AWS","Confluence"]],
+    ["Product",["PRD writing","KPI definition","Feature prioritization","A/B testing","User research","Agile methodology"]],
+    ["AI tools",["Claude","Codex","Gemini"]]];
+  const icon = n => {
+    const d = ICONS[n]; if (!d) return "";
+    if (d.t === "b") return `<svg class="b${d.l < .12 ? " dk" : ""}${d.l > .45 ? " lt" : ""}" style="--ic:${d.c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d.p}"/></svg>`;
+    return `<svg class="l" viewBox="0 0 24 24" aria-hidden="true">${d.i}</svg>`;
+  };
+  $("#skillGroups").innerHTML = groups.map(g => `<h3>${g[0]}</h3><div class="tiles">${g[1].map(t => `<span class="tile">${icon(t)}${t}</span>`).join("")}</div>`).join("");
+})();
+
+/* email panel */
+(() => {
+  const btn = $("#emailBtn"), panel = $("#emailPanel"), note = $("#copyNote");
+  btn.addEventListener("click", () => {
+    const open = panel.hidden;
+    panel.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+    if (open) panel.scrollIntoView({ block:"nearest", behavior:"smooth" });
+  });
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch(e) {}
+    try { const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); const ok = document.execCommand("copy"); t.remove(); return ok; } catch(e) { return false; }
+  };
+  panel.querySelectorAll(".ecopy").forEach(b => b.addEventListener("click", async () => {
+    const ok = await copy(b.dataset.copy), old = b.textContent;
+    b.textContent = ok ? "Copied" : "Press Ctrl or Cmd + C";
+    note.textContent = ok ? `${b.dataset.copy} copied to your clipboard.` : `Select the address above and copy it: ${b.dataset.copy}`;
+    setTimeout(() => { b.textContent = old; note.textContent = ""; }, 2200);
+  }));
+})();
+
+/* grass fringe where the meadow meets the page */
+(() => {
+  const r = (() => { let s = 7; return () => (s = (s*16807) % 2147483647) / 2147483647; })();
+  let d = "M0 64 ";
+  for (let x = 0; x < 1440; x += 6 + r()*10){
+    const h = 8 + r()*r()*54, lean = (r()-.5)*14, w = 5 + r()*7;
+    d += `L${x.toFixed(1)} 64 Q${(x+w*.3).toFixed(1)} ${(64-h*.6).toFixed(1)} ${(x+lean+w*.5).toFixed(1)} ${(64-h).toFixed(1)} Q${(x+w*.8).toFixed(1)} ${(64-h*.5).toFixed(1)} ${(x+w).toFixed(1)} 64 `;
+  }
+  d += "L1440 64 Z";
+  $("#fringe path").setAttribute("d", d);
+})();
+
+/* floating nav appears once the hero scrolls away */
+const bar = $("#bar");
+const onScroll = () => bar.classList.toggle("scrolled", scrollY > 24);
+addEventListener("scroll", onScroll, { passive:true }); onScroll();
+const links = [...document.querySelectorAll(".bar nav a[href^='#']")];
+const spy = new IntersectionObserver(en => {
+  en.forEach(e => { if (e.isIntersecting) links.forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); });
+}, { rootMargin:"-40% 0px -55% 0px" });
+["experience","projects","education","skills","contact"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+addEventListener("scroll", () => { if (scrollY < 200) links.forEach(a => a.removeAttribute("aria-current")); }, { passive:true });
+
+/* ---------- Screenshots and lightbox ---------- */
+const SHOTS = [{"k":"run","t":"Finished pipeline run","cap":"A finished run: every pipeline step shows ready, with the 3D Gaussian Splatting and mesh previews on the right.","alt":"Image-to-3D web showcase workspace after a finished run, showing Voxel 3D, 3DGS, mesh, texture, and render steps for a cup model","src":"assets/img-03-1f3befc8.webp","g":"show"},{"k":"ws","t":"Workspace","cap":"Workspace: upload images, then Voxel 3D, 3DGS, and mesh steps, each with its own re-run control.","alt":"Image-to-3D web showcase workspace with the upload area and pipeline steps","src":"assets/img-04-dc2ec733.webp","g":"show"},{"k":"coll","t":"Model collection","cap":"Collection: saved models with rename, share, and download, plus a larger preview.","alt":"Collection page listing saved 3D models with a large preview of a cup model","src":"assets/img-05-5a79aa07.webp","g":"show"},{"k":"share","t":"Share page","cap":"Share page: a public link for viewing a saved 3D model.","alt":"Shared 3D model page showing a Gaussian splat of a cup","src":"assets/img-06-2d53f8f1.webp","g":"show"},{"k":"g1","t":"Title slide","cap":"Loop: turning frontier 3D reconstruction into an everyday consumer micro-learning game.","alt":"Title slide of the Loop product presentation","src":"assets/img-07-9ab8c550.webp","g":"game"},{"k":"g2","t":"Problem and opportunity","cap":"The problem and the opportunity: powerful 3D technology with unclear consumer fit, and a spatial object-association play pattern.","alt":"Slide on the problem of unclear consumer fit for 3D reconstruction and the opportunity in object-association play","src":"assets/img-08-31a3057b.webp","g":"game"},{"k":"g3","t":"Core loop","cap":"The core loop: explore, learn and recall, risk and reward, then collect and forge.","alt":"Slide describing the four-step core loop of the game","src":"assets/img-09-d8bdfe2f.webp","g":"game"},{"k":"g4","t":"Product iteration","cap":"Product iteration: keeping players returning without stress, and keeping worlds from going stale.","alt":"Slide on retention without stress and preventing structural staleness, with root causes and solutions","src":"assets/img-10-dd73d0f6.webp","g":"game"},{"k":"g5","t":"Tech stack","cap":"The technical stack: topic-to-image, image-to-3D, automated code embedding, and ambient audio.","alt":"Slide showing the four-step automated AI pipeline and tooling rationale","src":"assets/img-11-d6c4dea8.webp","g":"game"},{"k":"g6","t":"Key outcomes","cap":"Key outcomes: consumer fit for 3D AI, end-to-end automation, and humane engagement design.","alt":"Slide summarizing product and technical validation","src":"assets/img-12-0f2d3798.webp","g":"game"},{"k":"gm1","t":"3 main locations","cap":"The three main locations in the game, shown on phone screens.","alt":"Slide titled 3 main locations showing three phone screens of the game","src":"assets/img-13-6925ab2d.webp","g":"scene"},{"k":"gm2","t":"Hideout","cap":"Scene settings: the Hideout, shown on four phone screens.","alt":"Slide titled Settings, Hideout, showing four phone screens","src":"assets/img-14-65848f0f.webp","g":"scene"},{"k":"gm3","t":"Hideout, continued","cap":"More of the Hideout, shown on four phone screens.","alt":"Second Hideout slide showing four phone screens with in-game dialogs","src":"assets/img-15-875c7704.webp","g":"scene"},{"k":"gm4","t":"Hideout, continued","cap":"More of the Hideout, including collected objects, shown on four phone screens.","alt":"Third Hideout slide showing four phone screens with collected objects","src":"assets/img-16-d2b463fc.webp","g":"scene"},{"k":"gm5","t":"Maze scene","cap":"Scene settings: the Maze scene, shown on four phone screens.","alt":"Slide titled Settings, Maze scene, showing four phone screens","src":"assets/img-17-c01b22fa.webp","g":"scene"},{"k":"gm6","t":"Study room","cap":"Scene settings: the Study Room, a newer scene, shown on four phone screens.","alt":"Slide titled Settings, Study room, showing four phone screens of a library setting","src":"assets/img-18-419d0f31.webp","g":"scene"},{"k":"pm1","t":"Presenting at Manycore and Zhejiang University","cap":"Presenting “Spatial Intelligence and Product Building” in the Manycore and Zhejiang University program.","alt":"Kelly Zheng presenting at a podium beside a screen titled Spatial Intelligence and Product Building, with Manycore and Zhejiang University logos","src":"assets/img-19-8a22e66e.webp","g":"pm"}];
+const GAME_VIDEO = "assets/video-01-d9304f41.mp4";
+const shotHTML = (x, big) => `<button type="button" class="shot" data-shot="${x.k}"><img src="${x.src}" alt="${x.alt}" loading="lazy"><span>${big ? x.cap : x.t}</span></button>`;
+$("#expShots").innerHTML = SHOTS.filter(x => x.g === "show").map(x => shotHTML(x, false)).join("");
+$("#gameShots").innerHTML = SHOTS.filter(x => x.g === "game").map(x => shotHTML(x, false)).join("");
+$("#pmShots").innerHTML = SHOTS.filter(x => x.g === "pm").map(x => shotHTML(x, true)).join("");
+$("#sceneShots").innerHTML = SHOTS.filter(x => x.g === "scene").map(x => shotHTML(x, false)).join("");
+
+/* work samples start collapsed */
+const sBtn = $("#samplesBtn"), sBox = $("#samples");
+sBtn.addEventListener("click", () => {
+  const open = sBox.hidden; sBox.hidden = !open; sBtn.setAttribute("aria-expanded", String(open));
+  $("#samplesLbl").textContent = open ? "Hide work samples" : "View work samples";
+  if (!open) gameVid.pause();
+});
+
+/* work-sample tabs */
+const wtabs = [...document.querySelectorAll(".wtab")];
+function selTab(t){ wtabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; }); }
+wtabs.forEach(t => {
+  t.addEventListener("click", () => selTab(t));
+  t.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ const n = wtabs[(wtabs.indexOf(t) + (e.key === "ArrowRight" ? 1 : wtabs.length - 1)) % wtabs.length]; selTab(n); n.focus(); } });
+});
+
+/* gameplay loop plays only while it is on screen */
+const gameVid = $("#gameVid"); gameVid.src = GAME_VIDEO;
+if (reduce) gameVid.controls = true;
+else new IntersectionObserver(en => { en.forEach(e => { if (e.isIntersecting) gameVid.play().catch(() => {}); else gameVid.pause(); }); }, { threshold:.35 }).observe(gameVid);
+const lb = $("#lb"); let lbTrigger = null;
+function openLb(k, trigger){
+  const x = SHOTS.find(v => v.k === k); if (!x) return;
+  $("#lbImg").src = x.src; $("#lbImg").alt = x.alt; $("#lbCap").textContent = x.cap;
+  lbTrigger = trigger || null; lb.hidden = false; document.body.style.overflow = "hidden";
+  setTimeout(() => $("#lbClose").focus({preventScroll:true}), 30);
+}
+function closeLb(){ if (lb.hidden) return; lb.hidden = true; document.body.style.overflow = ""; if (lbTrigger && lbTrigger.focus) lbTrigger.focus({preventScroll:true}); }
+document.addEventListener("click", e => { const b = e.target.closest(".shot"); if (b) openLb(b.dataset.shot, b); });
+$("#lbClose").addEventListener("click", closeLb);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden){ closeLb(); e.stopImmediatePropagation(); } }, true);
+
+/* ---------- Drawer ---------- */
+const drawer = $("#drawer"), scrim = $("#scrim"), closeBtn = $("#dClose");
+let lastTrigger = null;
+const seen = new Set();
+function markSeen(i){
+  seen.add(i);
+  const p = P[i];
+  if (p.el) p.el.classList.add("seen");
+  (p.links || []).forEach(el => el.classList.add("seen"));
+}
+function openStory(p, trigger, side){
+  Snd.open();
+  const left = side === "left" && matchMedia("(min-width:761px)").matches;
+  drawer.classList.toggle("left", left); scrim.classList.toggle("light", left);
+  void drawer.offsetWidth;
+  lastTrigger = trigger || null;
+  $("#dOrb").style.setProperty("--tint", p.tint);
+  $("#dWhere").textContent = p.where || p.place;
+  $("#dTitle").textContent = p.title;
+  $("#dOrg").textContent = p.org;
+  const sec = p.sections || null;
+  $("#dStats").innerHTML = sec ? "" : p.stats.map(s => `<div><dt>${esc(s[1])}</dt><dd>${esc(s[0])}</dd></div>`).join("");
+  $("#dDid").innerHTML = sec ? "" : p.did.map(d => `<li>${d}</li>`).join("");
+  $("#dStats").style.display = $("#dDid").style.display = sec ? "none" : "";
+  $("#dSecs").hidden = !sec;
+  $("#dSecs").innerHTML = sec ? sec.map(x => `<section class="dsec"><h3>${x.title}</h3><p class="dmeta">${x.meta}</p>${x.badge ? `<p class="dbadge"><b>${esc(x.badge[0])}</b>${esc(x.badge[1])}</p>` : ""}<ul>${x.did.map(d => `<li>${d}</li>`).join("")}</ul>${x.refs ? `<p class="dsl">${x.refs.map(r => `<a href="${r.u}" target="_blank" rel="noopener noreferrer">${esc(r.t)}</a>`).join("")}</p>` : ""}</section>`).join("") : "";
+  $("#dTags").textContent = p.tags;
+  const sh = p.shots ? SHOTS.filter(x => p.shots.includes(x.k)) : [];
+  const box = $("#dShots"); box.innerHTML = sh.map(x => shotHTML(x, true)).join("");
+  if (p.video){
+    const f = document.createElement("figure"); f.className = "phone";
+    const v = document.createElement("video"); v.id = "dVid"; v.muted = true; v.loop = true; v.playsInline = true; v.src = GAME_VIDEO; v.setAttribute("aria-label", "Gameplay recording of Loop");
+    if (reduce) v.controls = true;
+    const c = document.createElement("figcaption"); c.textContent = "Gameplay recording";
+    f.append(v, c); box.prepend(f);
+    if (!reduce) v.play().catch(() => {});
+  }
+  box.hidden = !(sh.length || p.video);
+  const refs = p.refs || [];
+  $("#dLinks").innerHTML = refs.map(r => `<li><a href="${r.u}" target="_blank" rel="noopener noreferrer">${esc(r.t)}</a></li>`).join("");
+  $("#dLinks").hidden = $("#dLinksH").hidden = !refs.length;
+  drawer.classList.add("open"); scrim.classList.add("open");
+  drawer.setAttribute("aria-hidden","false");
+  setTimeout(() => closeBtn.focus({preventScroll:true}), 60);
+}
+function openDrawer(i, trigger, side){ markSeen(i); openStory(P[i], trigger, side); }
+function closeDrawer(){
+  if (!drawer.classList.contains("open")) return;
+  Snd.close();
+  const dv = $("#dVid"); if (dv) dv.pause();
+  drawer.classList.remove("open"); scrim.classList.remove("open");
+  drawer.setAttribute("aria-hidden","true");
+  if (lastTrigger && lastTrigger.focus) lastTrigger.focus({preventScroll:true});
+}
+closeBtn.addEventListener("click", closeDrawer);
+scrim.addEventListener("click", closeDrawer);
+document.addEventListener("pointerdown", e => {
+  if (!drawer.classList.contains("open") || !drawer.classList.contains("left")) return;
+  const t = e.target;
+  if (drawer.contains(t) || lb.contains(t)) return;
+  if (hero.contains(t) && !(t.closest && t.closest("a,button"))) return;   /* the meadow decides: a bubble swaps the story, empty space closes it */
+  closeDrawer();
+}, true);
+addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+/* ---------- Sound: soft ambient music and interface sounds, all synthesized in the browser ---------- */
+const Snd = (() => {
+  const KEY = "kz_sound";
+  let ctx = null, master, comp, music, sfx, verb, analyser, noiseBuf;
+  let enabled = true, started = false, chordTimer = null, pluckTimer = null, chordIdx = 0;
+  try { if (localStorage.getItem(KEY) === "off") enabled = false; } catch(e) {}
+
+  const SCALE  = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];           /* C major pentatonic */
+  const CHORDS = [
+    [130.81, 196.00, 261.63, 329.63, 493.88],                                  /* Cmaj7 */
+    [110.00, 164.81, 261.63, 329.63, 392.00],                                  /* Am7   */
+    [ 87.31, 130.81, 220.00, 261.63, 329.63],                                  /* Fmaj7 */
+    [ 98.00, 146.83, 246.94, 293.66, 392.00]                                   /* G     */
+  ];
+  const POP_RATIO = [1, 1.12, 1.26, 1.5, 1.68, 1.34, 1.19, 1.42];
+
+  function impulse(sec){
+    const r = ctx.sampleRate, n = Math.floor(r*sec), b = ctx.createBuffer(2, n, r);
+    for (let c=0;c<2;c++){ const d = b.getChannelData(c); for (let i=0;i<n;i++) d[i] = (Math.random()*2-1)*Math.pow(1 - i/n, 2.6); }
+    return b;
+  }
+  function build(){
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 4; comp.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = 0; master.connect(comp);
+    analyser = ctx.createAnalyser(); analyser.fftSize = 512; master.connect(analyser);
+    verb = ctx.createConvolver(); verb.buffer = impulse(3);
+    const wet = ctx.createGain(); wet.gain.value = .5; verb.connect(wet); wet.connect(master);
+    music = ctx.createGain(); music.gain.value = .5; music.connect(master); music.connect(verb);
+    sfx = ctx.createGain(); sfx.gain.value = .55; sfx.connect(master);
+    const send = ctx.createGain(); send.gain.value = .22; sfx.connect(send); send.connect(verb);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const nd = noiseBuf.getChannelData(0); for (let i=0;i<nd.length;i++) nd[i] = Math.random()*2-1;
+  }
+  const ready = () => enabled && ctx && ctx.state === "running";
+
+  /* --- music: slow pad chords with a gentle bell note now and then --- */
+  function chord(){
+    if (!ctx) return;
+    const t = ctx.currentTime, notes = CHORDS[chordIdx++ % CHORDS.length];
+    notes.forEach((f,i) => [-5, 5].forEach(det => {
+      const o = ctx.createOscillator(); o.type = i < 2 ? "sine" : "triangle"; o.frequency.value = f; o.detune.value = det;
+      const v = .034/(1 + i*.18), g = ctx.createGain();
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 3); g.gain.setValueAtTime(v, t + 6); g.gain.linearRampToValueAtTime(0, t + 10.5);
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 950; lp.Q.value = .3;
+      o.connect(lp); lp.connect(g); g.connect(music); o.start(t); o.stop(t + 11);
+    }));
+  }
+  function pluck(){
+    if (!ctx || !enabled) return;
+    const t = ctx.currentTime, f = SCALE[(Math.random()*SCALE.length)|0] * (Math.random() < .25 ? .5 : 1);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.11, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + 2.8);
+    const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f;
+    const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = f*2.01;
+    const g2 = ctx.createGain(); g2.gain.value = .22; o2.connect(g2); g2.connect(g);
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    if (pan){ pan.pan.value = Math.random()*1.4 - .7; o.connect(g); g.connect(pan); pan.connect(music); } else { o.connect(g); g.connect(music); }
+    o.start(t); o2.start(t); o.stop(t + 3); o2.stop(t + 3);
+    pluckTimer = setTimeout(pluck, 2800 + Math.random()*4200);
+  }
+  function startMusic(){ if (chordTimer) return; chord(); chordTimer = setInterval(chord, 8000); pluckTimer = setTimeout(pluck, 2600); }
+  function stopMusic(){ clearInterval(chordTimer); clearTimeout(pluckTimer); chordTimer = pluckTimer = null; }
+  function on(){
+    build(); ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.9, ctx.currentTime, .5);
+    startMusic(); started = true;
+  }
+  function off(){
+    if (!ctx) return;
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, .12);
+    setTimeout(() => { if (!enabled) stopMusic(); }, 700);
+  }
+
+  /* --- interface sounds --- */
+  function noise(dur, type, freq, q, vol, when){
+    const t = when || ctx.currentTime, s = ctx.createBufferSource(); s.buffer = noiseBuf;
+    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(sfx); s.start(t, Math.random()*.5); s.stop(t + dur + .02);
+  }
+  function tone(freq, endFreq, dur, vol, when, type){
+    const t = when || ctx.currentTime, o = ctx.createOscillator(); o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t); if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+    const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(sfx); o.start(t); o.stop(t + dur + .03);
+  }
+  return {
+    get on(){ return enabled; },
+    set(v){
+      enabled = !!v; try { localStorage.setItem(KEY, enabled ? "on" : "off"); } catch(e) {}
+      if (enabled && started) on(); else if (!enabled) off();
+    },
+    unlock(){ if (!enabled) return; if (!started) on(); else if (ctx.state === "suspended") ctx.resume(); },
+    suspend(){ if (ctx) ctx.suspend(); },
+    resume(){ if (ctx && enabled) ctx.resume(); },
+    level(){ if (!analyser) return 0; const a = new Uint8Array(analyser.fftSize); analyser.getByteTimeDomainData(a); let m = 0; for (const x of a) m = Math.max(m, Math.abs(x - 128)); return m/128; },
+    click(){ if (!ready()) return; const t = ctx.currentTime; tone(2100, 1200, .05, .2, t); noise(.014, "highpass", 4500, .7, .35, t); tone(700, 520, .06, .08, t + .004); },
+    pop(i){
+      if (!ready()) return; const t = ctx.currentTime, k = POP_RATIO[(i||0) % POP_RATIO.length] * (.96 + Math.random()*.08);
+      tone(950*k, 230*k, .13, .38, t); noise(.07, "bandpass", 2200*k, 1.1, .42, t); noise(.02, "highpass", 5000, .7, .3, t); tone(2600*k, 3400*k, .07, .06, t + .012);
+    },
+    open(){ if (!ready()) return; const t = ctx.currentTime + .14; tone(659.25, null, .55, .13, t); tone(987.77, null, .7, .1, t + .09); },
+    close(){ if (!ready()) return; const t = ctx.currentTime; tone(587.33, 440, .16, .12, t); },
+    chime(){ if (!ready()) return; const t = ctx.currentTime; tone(523.25, null, .6, .12, t); tone(659.25, null, .6, .1, t + .08); tone(783.99, null, .8, .1, t + .16); }
+  };
+})();
+
+/* the header toggle, the first-touch unlock, and the sounds for every click */
+const soundBtn = $("#sound");
+function paintSound(){
+  soundBtn.setAttribute("aria-pressed", String(Snd.on));
+  soundBtn.classList.toggle("off", !Snd.on);
+  soundBtn.querySelector(".stxt").textContent = Snd.on ? "Sound on" : "Sound off";
+}
+paintSound();
+soundBtn.addEventListener("click", () => {
+  Snd.set(!Snd.on); paintSound();
+  if (Snd.on){ Snd.unlock(); setTimeout(() => Snd.chime(), 120); }
+});
+const unlock = e => { if (e.target && e.target.closest && e.target.closest("#sound")) return; Snd.unlock(); };
+addEventListener("pointerdown", unlock, { capture:true, once:true });
+addEventListener("keydown", unlock, { capture:true, once:true });
+document.addEventListener("visibilitychange", () => { if (document.hidden) Snd.suspend(); else Snd.resume(); });
+document.addEventListener("click", e => {
+  const el = e.target.closest && e.target.closest("a[href],button,.shot,[role='tab']");
+  if (!el || el.classList.contains("blabel") || el.id === "sound") return;
+  Snd.click();
+}, true);
+
+let activePlace = null;
+
+/* ---------- Labels (keyboard-accessible bubbles) ---------- */
+const hero = $("#hero"), labelsEl = $("#labels"), canvas = $("#gl");
+P.forEach((p,i) => {
+  const el = document.createElement("button");
+  el.type = "button"; el.className = "blabel";
+  el.innerHTML = `<span>${p.short}</span><i class="seenDot"></i>`;
+  el.setAttribute("aria-label", `Open ${p.title}`);
+  el.addEventListener("click", () => popBubble(i, el));
+  labelsEl.appendChild(el); p.el = el;
+});
+
+/* ---------- WebGL ---------- */
+const bubbles = [];
+let popBubble = (i, trigger) => openDrawer(i, trigger, "left");
+
+if (typeof THREE !== "undefined") { try {
+  const qs = new URLSearchParams(location.search);
+  const qual = Math.min(1.5, Math.max(.03, parseFloat(qs.get("q")) || 1));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:"high-performance" });
+  renderer.setClearColor(0xcfe3ec, 1);
+  const isGL2 = renderer.capabilities.isWebGL2;
+  const TAN = Math.tan(THREE.MathUtils.degToRad(17.5));
+  const U = { uScale:{value:1}, uPR:{value:1} };
+  const TIME = { value:0 };
+  const UBG = { value:null };
+  const SUN = new THREE.Vector3(.80,.34,-.50).normalize();
+  const USUN = { value:SUN };
+  const FOG = { value:new THREE.Vector3(.80,.89,.93) };
+  const FOGD = { value:.0068 };
+  const WIND = { value: reduce ? .25 : 1 };
+  const NIGHT = { value:0 };
+  let rtScale = 1, perfN = 0, perfSum = 0;
+  let W = 1, H = 1, halfW = 1, halfH = 1, mobile = innerWidth/Math.max(1,innerHeight) < .85;
+
+  /* ===== deterministic noise, shared by terrain and grass placement ===== */
+  function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const hash2 = (x,y) => { const h = Math.sin(x*127.1 + y*311.7)*43758.5453; return h - Math.floor(h); };
+  function vnoise(x,y){
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x-xi, yf = y-yi, u = xf*xf*(3-2*xf), v = yf*yf*(3-2*yf);
+    const a = hash2(xi,yi), b = hash2(xi+1,yi), c = hash2(xi,yi+1), d = hash2(xi+1,yi+1);
+    return a + (b-a)*u + (c-a)*v + (a-b-c+d)*u*v;
+  }
+  function fbm(x,y,o){ let s = 0, a = .5; for (let i=0;i<o;i++){ s += a*vnoise(x,y); x = x*2.03 + 17.1; y = y*2.03 + 9.7; a *= .5; } return s; }
+  const sstep = (a,b,x) => { const t = Math.min(1, Math.max(0, (x-a)/(b-a))); return t*t*(3-2*t); };
+  function height(x,z){
+    const far = sstep(10, 70, -z);
+    const big = Math.pow(Math.max(0, fbm(x*.016 + 3.3, z*.016 + 1.7, 4) - .30), 1.1) * 54 * far * (1 - .9*sstep(4, -40, x));
+    const mid = (fbm(x*.06, z*.06, 3) - .45) * 5 * sstep(4, 40, -z);
+    const near = (fbm(x*.22, z*.22, 2) - .45) * .7;
+    return big + mid + near;
+  }
+
+  /* ===== world: sky, terrain, grass, flowers (rendered into a texture) ===== */
+  const worldScene = new THREE.Scene();
+  const worldCam = new THREE.PerspectiveCamera(40, 1.6, .1, 700);
+  const CAM0 = new THREE.Vector3(0, 1.2, 6), LOOK0 = new THREE.Vector3(0, 8.0, -30);
+
+  const noiseGLSL = `
+    float h21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+    float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y); }
+    float fbm5(vec2 p){ float s=0., a=.5; for(int i=0;i<5;i++){ s+=a*vn(p); p=p*2.03+vec2(17.1,9.7); a*=.5; } return s; }`;
+
+  /* sky dome with procedural cumulus */
+  const skyMat = new THREE.ShaderMaterial({
+    side:THREE.BackSide, depthWrite:false, depthTest:false,
+    uniforms:{ uSun:USUN, uTime:TIME, uMove:{value: reduce ? 0 : 1} },
+    vertexShader:`varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.); }`,
+    fragmentShader:`precision highp float; uniform vec3 uSun; uniform float uTime,uMove; varying vec3 vDir; ${noiseGLSL}
+      void main(){
+        vec3 d = normalize(vDir); float y = max(d.y,0.);
+        vec3 hor = vec3(.80,.89,.93), zen = vec3(.27,.55,.85);
+        vec3 sky = mix(hor, zen, pow(y,.45));
+        float sd = max(dot(d,uSun),0.);
+        sky += vec3(1.,.88,.62)*pow(sd,7.)*.13 + vec3(1.,.96,.82)*pow(sd,220.)*1.2;
+        if (d.y > 0.){
+          vec2 p = d.xz/(d.y+.16)*.85 + vec2(uTime*.005*uMove, uTime*.002*uMove);
+          float dens = fbm5(p*1.2);
+          float cov = smoothstep(.47,.72,dens);
+          float dl = fbm5(p*1.2 + uSun.xz*.12);
+          float shade = clamp(.58 + (dens-dl)*4.2, .0, 1.);
+          vec3 cc = mix(vec3(.55,.63,.78), vec3(1.,.99,.96), shade);
+          cc += vec3(1.,.88,.66)*pow(sd,4.)*.12*cov;
+          sky = mix(sky, cc, cov*smoothstep(.0,.15,d.y)*.96);
+        }
+        gl_FragColor = vec4(sky,1.);
+      }`
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), skyMat);
+  sky.renderOrder = -10; sky.frustumCulled = false; worldScene.add(sky);
+
+  /* terrain */
+  const tGeo = new THREE.PlaneGeometry(300, 220, 230, 170); tGeo.rotateX(-Math.PI/2); tGeo.translate(0, 0, -90);
+  { const a = tGeo.attributes.position.array; for (let i=0;i<a.length;i+=3) a[i+1] = height(a[i], a[i+2]); tGeo.computeVertexNormals(); }
+  const terrain = new THREE.Mesh(tGeo, new THREE.ShaderMaterial({
+    uniforms:{ uSun:USUN, uFog:FOG, uFogD:FOGD },
+    vertexShader:`varying vec3 vW; varying vec3 vN; varying float vD; void main(){ vW = position; vN = normal; vec4 mv = viewMatrix*vec4(position,1.); vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader:`precision highp float; uniform vec3 uSun,uFog; uniform float uFogD; varying vec3 vW; varying vec3 vN; varying float vD; ${noiseGLSL}
+      void main(){
+        vec3 n = normalize(vN); float ndl = clamp(dot(n,uSun),0.,1.);
+        float lowF = vn(vW.xz*.04), midF = vn(vW.xz*.35), hiF = vn(vW.xz*vec2(2.5,8.)) *.5 + vn(vW.xz*3.1)*.5;
+        vec3 deep = vec3(.09,.31,.11), lush = vec3(.30,.56,.15), dry = vec3(.55,.66,.27);
+        vec3 c = mix(deep, lush, smoothstep(.2,.8,lowF));
+        c = mix(c, dry, smoothstep(.55,.9,midF)*.4);
+        c *= .84 + .32*hiF;
+        c *= .52 + .80*ndl;
+        c += vec3(.09,.11,.02)*pow(ndl,3.);
+        float f = 1. - exp(-pow(vD*uFogD,1.5));
+        c = mix(c, uFog, clamp(f,0.,1.));
+        gl_FragColor = vec4(c,1.);
+      }`
+  }));
+  terrain.frustumCulled = false; worldScene.add(terrain);
+
+  /* instanced grass */
+  function bladeGeometry(){
+    const segs = 4, pos = [], idx = [];
+    for (let i=0;i<segs;i++){ const y = i/segs, w = .5*(1 - .85*y*y); pos.push(-w, y, 0, w, y, 0); }
+    pos.push(0, 1, 0);
+    for (let i=0;i<segs-1;i++){ const a = i*2; idx.push(a, a+1, a+2, a+1, a+3, a+2); }
+    const a = (segs-1)*2; idx.push(a, a+1, segs*2);
+    const g = new THREE.InstancedBufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+    return g;
+  }
+  const grassMat = new THREE.ShaderMaterial({
+    side:THREE.DoubleSide,
+    uniforms:{ uTime:TIME, uWind:WIND, uSun:USUN, uFog:FOG, uFogD:FOGD },
+    vertexShader:`attribute vec3 aOffset; attribute vec4 aRand; uniform float uTime,uWind; varying float vT,vH,vD; varying vec3 vW0;
+      void main(){
+        float t = position.y; vT = t; vH = aRand.z;
+        vec3 p = vec3(position.x*aRand.w, t*aRand.x, 0.);
+        float c = cos(aRand.y), s = sin(aRand.y);
+        p = vec3(c*p.x + s*p.z, p.y, -s*p.x + c*p.z);
+        float ph = aOffset.x*.28 + aOffset.z*.19;
+        float w = sin(uTime*1.5 + ph)*.6 + sin(uTime*2.9 + ph*2.3)*.3 + sin(uTime*.55 + ph*.4);
+        float bend = t*t*aRand.x*(.16 + .14*w*uWind);
+        p.x += bend*(.9 + .1*sin(aRand.y*7.)); p.z += bend*.35 + t*t*aRand.x*.14*(aRand.z-.5);
+        vec3 wp = aOffset + p; vW0 = wp;
+        vec4 mv = viewMatrix*vec4(wp,1.); vD = -mv.z; gl_Position = projectionMatrix*mv;
+      }`,
+    fragmentShader:`precision highp float; uniform vec3 uSun,uFog; uniform float uFogD; varying float vT,vH,vD; varying vec3 vW0;
+      void main(){
+        vec3 base = mix(vec3(.04,.14,.05), vec3(.13,.34,.08), smoothstep(0.,.5,vT));
+        vec3 tip = mix(vec3(.30,.54,.14), vec3(.58,.68,.27), vH);
+        vec3 c = mix(base, tip, smoothstep(.25,1.,vT));
+        vec3 vdir = normalize(vW0 - cameraPosition);
+        float back = pow(max(dot(vdir,uSun),0.),2.5);
+        c += vec3(.50,.56,.12)*back*vT*vT*.38;
+        c *= .50 + .62*vT;
+        float f = 1. - exp(-pow(vD*uFogD,1.5));
+        c = mix(c, uFog, clamp(f,0.,1.));
+        gl_FragColor = vec4(c,1.);
+      }`
+  });
+  function addGrass(count, zNear, zFar, hMin, hMax, wMin, wMax, bias, seed){
+    const R = rng(seed), off = new Float32Array(count*3), rnd = new Float32Array(count*4);
+    for (let i=0;i<count;i++){
+      const z = zNear + (zFar - zNear)*Math.pow(R(), bias), span = (6 - z)*.78, x = (R()*2-1)*span;
+      off[i*3] = x; off[i*3+1] = height(x,z) - .02; off[i*3+2] = z;
+      rnd[i*4] = hMin + R()*(hMax-hMin); rnd[i*4+1] = R()*6.2832; rnd[i*4+2] = R(); rnd[i*4+3] = wMin + R()*(wMax-wMin);
+    }
+    const g = bladeGeometry();
+    g.setAttribute("aOffset", new THREE.InstancedBufferAttribute(off, 3));
+    g.setAttribute("aRand", new THREE.InstancedBufferAttribute(rnd, 4));
+    g.instanceCount = count;
+    const m = new THREE.Mesh(g, grassMat); m.frustumCulled = false; worldScene.add(m);
+  }
+  const dens = (mobile ? .5 : 1) * qual;
+  addGrass(Math.round(90000*dens), 4, -15, .45, .95, .04, .07, 1.5, 11);
+  addGrass(Math.round(70000*dens), -15, -48, .8, 1.5, .09, .16, 1.1, 23);
+
+  /* wild flowers */
+  (function(){
+    const n = Math.round(1800*(mobile?.5:1)*Math.min(1,qual)), R = rng(77), off = new Float32Array(n*3), col = new Float32Array(n*3), sz = new Float32Array(n);
+    const pal = ["#F4A9C6","#FFFFFF","#B79BE0","#FFE27A","#F28FB3","#E6F0FF"].map(c => new THREE.Color(c));
+    for (let i=0;i<n;i++){
+      const z = 3 - 30*Math.pow(R(), 1.3), x = (R()*2-1)*(6 - z)*.7, hh = .3 + R()*.5*(1 + (-z)*.04);
+      off[i*3] = x; off[i*3+1] = height(x,z) + hh; off[i*3+2] = z;
+      const c = pal[(R()*pal.length)|0]; col.set([c.r,c.g,c.b], i*3); sz[i] = (.07 + R()*.08)*(1 + (-z)*.05);
+    }
+    const g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1,1);
+    g.setAttribute("position", q.attributes.position); g.setIndex(q.index);
+    g.setAttribute("aOffset", new THREE.InstancedBufferAttribute(off,3));
+    g.setAttribute("aCol", new THREE.InstancedBufferAttribute(col,3));
+    g.setAttribute("aSize", new THREE.InstancedBufferAttribute(sz,1)); g.instanceCount = n;
+    const mat = new THREE.ShaderMaterial({
+      uniforms:{ uFog:FOG, uFogD:FOGD },
+      vertexShader:`attribute vec3 aOffset; attribute vec3 aCol; attribute float aSize; varying vec2 vUv; varying vec3 vC; varying float vD;
+        void main(){ vec4 mv = viewMatrix*vec4(aOffset,1.); mv.xy += position.xy*aSize; vUv = position.xy; vC = aCol; vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
+      fragmentShader:`precision highp float; uniform vec3 uFog; uniform float uFogD; varying vec2 vUv; varying vec3 vC; varying float vD;
+        void main(){
+          float r = length(vUv)*2.; float ang = atan(vUv.y,vUv.x);
+          float a = smoothstep(1.,.78, r*(1. + .28*cos(ang*5.)));
+          if (a < .03) discard;
+          vec3 c = mix(vC, vec3(1.,.82,.2), smoothstep(.30,.22,r));
+          c *= .78 + .3*r;
+          float f = 1. - exp(-pow(vD*uFogD,1.5));
+          gl_FragColor = vec4(mix(c,uFog,clamp(f,0.,1.)), 1.);
+        }`
+    });
+    const m = new THREE.Mesh(g, mat); m.frustumCulled = false; worldScene.add(m);
+  })();
+
+  /* world renders into a texture so the bubbles can refract it */
+  let rt = null;
+  function makeRT(w,h){
+    if (rt) rt.dispose();
+    const o = { minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter, format:THREE.RGBAFormat };
+    rt = isGL2 ? new THREE.WebGLMultisampleRenderTarget(w, h, o) : new THREE.WebGLRenderTarget(w, h, o);
+    if (isGL2) rt.samples = 4;
+    UBG.value = rt.texture;
+  }
+
+  /* ===== pop layer: composite of the world + glass bubbles + effects ===== */
+  const popScene = new THREE.Scene();
+  const bubbleCam = new THREE.PerspectiveCamera(35, 1, .1, 100); bubbleCam.position.z = 10;
+  const UB = { uRes:{value:new THREE.Vector2(1,1)} };
+
+  const compMat = new THREE.ShaderMaterial({
+    depthTest:false, depthWrite:false,
+    uniforms:{ uBg:UBG, uTime:TIME, uNight:NIGHT },
+    vertexShader:`varying vec2 vUv; void main(){ vUv = position.xy*.5 + .5; gl_Position = vec4(position.xy, 0., 1.); }`,
+    fragmentShader:`precision highp float; uniform sampler2D uBg; uniform float uTime,uNight; varying vec2 vUv;
+      float g(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+      void main(){
+        vec3 c = texture2D(uBg, vUv).rgb;
+        vec2 q = vUv - .5; c *= 1. - dot(q,q)*.55;
+        float sx = vUv.x - (.60 - (vUv.y - .5)*.22);
+        float beam = exp(-sx*sx*190.)*smoothstep(.05,.95,vUv.y)*(.7 + .3*sin(uTime*.35 + vUv.y*4.));
+        float ray = exp(-pow(vUv.x - (.78 - (vUv.y-.5)*.5),2.)*40.)*smoothstep(.3,1.,vUv.y);
+        c += vec3(1.,.93,.75)*ray*.05*(1. - uNight);
+        c = mix(c, c*vec3(.30,.52,.40) + vec3(.01,.04,.025), uNight);
+        c += vec3(.6,.95,.6)*beam*.5*uNight;
+        c += (g(gl_FragCoord.xy + fract(uTime)*91.) - .5)*.028;
+        gl_FragColor = vec4(c,1.);
+      }`
+  });
+  const comp = new THREE.Mesh(new THREE.PlaneGeometry(2,2), compMat); comp.renderOrder = -1; comp.frustumCulled = false; popScene.add(comp);
+
+  /* glass bubble: refracts the live world, with chromatic fringe, sky reflection and thin-film rim */
+  const bVS = `varying vec3 vN; varying vec3 vV;
+    void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`;
+  const bFS = `precision highp float;
+    uniform sampler2D uBg; uniform vec2 uRes; uniform float uTime,uSeed,uHover,uDim,uNight; uniform vec3 uTint; uniform vec2 uCenter,uRad; varying vec3 vN; varying vec3 vV;
+    void main(){
+      vec3 n = normalize(vN), v = normalize(vV);
+      float nv = clamp(dot(n,v),0.,1.); float fres = pow(1.-nv, 2.4);
+      vec2 suv = gl_FragCoord.xy/uRes; float asp = uRes.x/uRes.y;
+      vec2 off = n.xy*vec2(1./asp,1.)*(.012 + .13*fres*fres);
+      vec3 refr = vec3(texture2D(uBg, suv - off*1.00).r, texture2D(uBg, suv - off*1.05).g, texture2D(uBg, suv - off*1.11).b);
+      vec2 pp = (suv - uCenter)/uRad; float rr = length(pp);
+      vec3 flipC = texture2D(uBg, uCenter - pp*uRad*.6).rgb;
+      refr = mix(refr, flipC, smoothstep(.42,.97,rr)*.72);
+      vec3 r = reflect(-v, n);
+      vec3 envSky = mix(vec3(.80,.90,.95), vec3(.32,.60,.90), smoothstep(0.,.9,r.y));
+      vec3 env = mix(vec3(.20,.42,.16), envSky, smoothstep(-.3,.12,r.y));
+      vec3 film = .55 + .45*cos(6.28318*(vec3(0.,.33,.67) + nv*3. + uTime*.05 + uSeed));
+      vec3 col = refr*.94 + env*fres*.62 + film*pow(1.-nv,3.)*.30 + uTint*.04;
+      float s1 = pow(max(dot(r, normalize(vec3(-.40,.78,.48))),0.), 80.);
+      float s2 = pow(max(dot(r, normalize(vec3(.62,-.35,.55))),0.), 30.)*.30;
+      col += vec3(1.,.98,.92)*(s1*1.3 + s2) + uHover*.05;
+      col *= 1. - .10*pow(1.-nv,6.);
+      col = mix(col, vec3(.34,.52,.60), smoothstep(.93,.995,1.-nv)*.30);
+      col = mix(col, col*vec3(.42,.66,.52) + vec3(.01,.04,.03), uNight*.85);
+      gl_FragColor = vec4(col, uDim);
+    }`;
+  const sphereGeo = new THREE.SphereGeometry(1, 56, 40);
+  const meshes = [];
+  P.forEach((p,i) => {
+    const mat = new THREE.ShaderMaterial({ vertexShader:bVS, fragmentShader:bFS, transparent:true, depthWrite:false,
+      uniforms:{ uBg:UBG, uRes:UB.uRes, uTime:TIME, uNight:NIGHT, uCenter:{value:new THREE.Vector2(.5,.5)}, uRad:{value:new THREE.Vector2(.1,.1)}, uSeed:{value:i*.37}, uHover:{value:0}, uDim:{value:1}, uTint:{value:new THREE.Color(p.tint)} } });
+    const m = new THREE.Mesh(sphereGeo, mat); m.userData.i = i; m.renderOrder = 2; popScene.add(m); meshes.push(m);
+    bubbles.push({ i, m, place:p.place, base:{x:0,y:0}, r:.6, sc:1, state:"idle", t0:0, respawn:0, off:{x:0,y:0},
+      ph:i*1.7, fs:.45 + (i%3)*.09, hover:0, dim:1, trigger:null, pos:{x:0,y:0} });
+  });
+
+  const RESPAWN_MS = 5*60*1000;   /* a popped bubble returns after a reload, or after five minutes */
+  const LAY_D = [[.30,.40,1.25],[.64,-.06,1.05],[.16,-.30,.78],[.86,.50,.95],[.46,-.58,1.0],[.90,-.42,.8],[.58,.56,.8],[.72,-.80,.74]];
+  const LAY_M = [[-.50,-.24,.80],[.52,-.28,.80],[-.50,-.43,.66],[.50,-.47,.68],[-.50,-.61,.74],[.50,-.64,.66],[-.50,-.79,.66],[.50,-.80,.66]];
+  function layout(){
+    const L = mobile ? LAY_M : LAY_D, unit = (mobile ? .085 : .105) * 2 * halfH;
+    bubbles.forEach((b,i) => { b.base.x = L[i][0]*halfW; b.base.y = L[i][1]*halfH; b.r = unit * L[i][2]; });
+  }
+
+  /* pollen specks and a few out-of-focus bokeh discs in front of the scene */
+  const pSceneSmall = [];
+  const pVS = `attribute float aSize; attribute vec3 aColor; attribute float aRot; varying vec3 vC; varying float vR; uniform float uScale; uniform float uPR;
+    void main(){ vC = aColor; vR = aRot; vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv; gl_PointSize = aSize*uScale*uPR/(-mv.z); }`;
+  const pFS = `precision mediump float; uniform float uAlpha; uniform int uShape; varying vec3 vC; varying float vR;
+    void main(){
+      vec2 p = gl_PointCoord - .5; float c = cos(vR), s = sin(vR); p = mat2(c,-s,s,c)*p; float a = 0.;
+      if (uShape == 0) { a = exp(-dot(p,p)*20.); }
+      else if (uShape == 1) { float d = max(abs(p.x), abs(p.y)); a = smoothstep(.42,.36,d); }
+      else if (uShape == 2) { float d = length(vec2(p.x, p.y*2.2)); a = smoothstep(.46,.38,d); }
+      else if (uShape == 3) { float a1 = smoothstep(.07,0.,abs(p.x))*smoothstep(.5,.05,abs(p.y)); float a2 = smoothstep(.07,0.,abs(p.y))*smoothstep(.5,.05,abs(p.x)); a = max(a1,a2) + exp(-dot(p,p)*60.)*.8; }
+      else { float d = length(p)*2.; a = smoothstep(1.,.88,d)*(.55 + .45*smoothstep(.55,1.,d)); }
+      if (a < .01) discard;
+      gl_FragColor = vec4(vC, a*uAlpha);
+    }`;
+  function makePoints(n, sizeMin, sizeMax, colors, alpha, shape){
+    const g = new THREE.BufferGeometry(), pos = new Float32Array(n*3), col = new Float32Array(n*3), sz = new Float32Array(n), rot = new Float32Array(n);
+    const cs = colors.map(c => new THREE.Color(c));
+    for (let i=0;i<n;i++){ const c = cs[i%cs.length]; col.set([c.r,c.g,c.b], i*3); sz[i] = sizeMin + Math.random()*(sizeMax-sizeMin); }
+    g.setAttribute("position", new THREE.BufferAttribute(pos,3)); g.setAttribute("aColor", new THREE.BufferAttribute(col,3));
+    g.setAttribute("aSize", new THREE.BufferAttribute(sz,1)); g.setAttribute("aRot", new THREE.BufferAttribute(rot,1));
+    const mat = new THREE.ShaderMaterial({ vertexShader:pVS, fragmentShader:pFS, transparent:true, depthWrite:false,
+      uniforms:{ uScale:U.uScale, uPR:U.uPR, uAlpha:{value:alpha}, uShape:{value:shape} } });
+    const pts = new THREE.Points(g, mat); pts.frustumCulled = false; pts.renderOrder = 3; popScene.add(pts);
+    return { pts, n };
+  }
+  const pollen = reduce ? null : makePoints(70, .05, .13, ["#FFFFFF","#FFF1B8","#E9F7C8"], .75, 0);
+  const bokeh = reduce ? null : makePoints(9, .35, .75, ["#FFFFFF","#FFF4C2","#DDF3FF"], .10, 4);
+  function seedPoints(s, z0, z1){
+    if (!s) return; const a = s.pts.geometry.attributes.position.array;
+    for (let i=0;i<s.n;i++){ a[i*3] = (Math.random()*2-1)*halfW; a[i*3+1] = (Math.random()*2-1)*halfH; a[i*3+2] = z0 + Math.random()*(z1-z0); }
+    s.pts.geometry.attributes.position.needsUpdate = true;
+  }
+
+  /* per-accomplishment burst effects */
+  const FX = {
+    splat :{shape:0,n:110,colors:["#F2A7C3","#9FD08A","#F6E3A0","#BFE3FF","#FFFFFF"],speed:1.9,size:[.18,.46],grav:-.15,drag:1.2,dur:1.5,rings:1},
+    edu   :{shape:3,n:46, colors:["#FFD66B","#FF9EC4","#8FD0FF","#B9F0A8"],speed:2.8,size:[.14,.30],grav:1.6,drag:.8,dur:1.4,rings:0},
+    class :{shape:0,n:26, colors:["#BFE3FF","#FFFFFF"],speed:1.2,size:[.10,.22],grav:.2,drag:1.5,dur:1.3,rings:3},
+    neni  :{shape:2,n:44, colors:["#F7B6D2","#FFD9E8","#FFFFFF","#F29BBE"],speed:1.5,size:[.20,.38],grav:.7,drag:1.4,dur:2.0,rings:0},
+    senway:{shape:1,n:72, colors:["#7FE0B5","#B7F0D6","#FFFFFF","#5CC6A0"],speed:1.8,size:[.10,.20],grav:0,drag:2.2,dur:1.3,rings:1},
+    hack  :{shape:3,n:60, colors:["#FFC857","#FF8FA3","#FFF1B8","#FFFFFF"],speed:3.4,size:[.10,.26],grav:.9,drag:1.1,dur:1.2,rings:0},
+    stanford:{shape:2,n:42,colors:["#C0394D","#8C1515","#F6E3A0","#FFFFFF"],speed:1.7,size:[.18,.34],grav:.8,drag:1.3,dur:1.8,rings:1},
+    gates :{shape:3,n:64,colors:["#FFD66B","#FFF1B8","#FFFFFF","#F4B942"],speed:3.0,size:[.12,.28],grav:.4,drag:1.1,dur:1.5,rings:2}
+  };
+  const bursts = [], rings = [];
+  const ringGeo = new THREE.RingGeometry(.97, 1, 72);
+  function burst(b){
+    const p = P[b.i], fx = FX[p.fx], k = b.r/.66, n = reduce ? Math.min(fx.n,14) : fx.n;
+    const pos = new Float32Array(n*3), vel = new Float32Array(n*3), col = new Float32Array(n*3), sz = new Float32Array(n), rot = new Float32Array(n);
+    const palette = fx.colors.map(c => new THREE.Color(c));
+    for (let i=0;i<n;i++){
+      const th = Math.random()*6.2832, ph = Math.acos(2*Math.random()-1);
+      const dx = Math.sin(ph)*Math.cos(th), dy = Math.sin(ph)*Math.sin(th), dz = Math.cos(ph);
+      const rr = b.r*(.75 + Math.random()*.25), sp = fx.speed*k*(.4 + Math.random()*.9);
+      pos.set([b.pos.x + dx*rr, b.pos.y + dy*rr, dz*rr], i*3); vel.set([dx*sp, dy*sp, dz*sp*.6], i*3);
+      const c = palette[(Math.random()*palette.length)|0]; col.set([c.r,c.g,c.b], i*3);
+      sz[i] = (fx.size[0] + Math.random()*(fx.size[1]-fx.size[0]))*k; rot[i] = Math.random()*6.28;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos,3)); g.setAttribute("aColor", new THREE.BufferAttribute(col,3));
+    g.setAttribute("aSize", new THREE.BufferAttribute(sz,1)); g.setAttribute("aRot", new THREE.BufferAttribute(rot,1));
+    const mat = new THREE.ShaderMaterial({ vertexShader:pVS, fragmentShader:pFS, transparent:true, depthWrite:false,
+      uniforms:{ uScale:U.uScale, uPR:U.uPR, uAlpha:{value:1}, uShape:{value:fx.shape} } });
+    const pts = new THREE.Points(g, mat); pts.frustumCulled = false; pts.renderOrder = 4; popScene.add(pts);
+    bursts.push({ pts, vel, life:0, dur:fx.dur, grav:fx.grav*k, drag:fx.drag });
+    for (let r=0;r<fx.rings;r++) addRing(b, new THREE.Color(p.tint), r*.13);
+    if (!fx.rings) addRing(b, new THREE.Color("#FFFFFF"), 0, .35);
+    Snd.pop(b.i);
+  }
+  function addRing(b, color, delay, strength){
+    const mat = new THREE.MeshBasicMaterial({ color, transparent:true, opacity:0, side:THREE.DoubleSide, depthWrite:false });
+    const m = new THREE.Mesh(ringGeo, mat); m.position.set(b.pos.x, b.pos.y, 0); m.scale.setScalar(.01); m.renderOrder = 4; popScene.add(m);
+    rings.push({ m, t:-delay, dur:.8, r:b.r, strength:strength || .6 });
+  }
+
+  /* sizing */
+  function resize(){
+    const rc = hero.getBoundingClientRect(); W = rc.width; H = rc.height;
+    const pr = Math.min(devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(pr); renderer.setSize(W, H, false);
+    const rpr = Math.min(pr, 1.5)*rtScale; makeRT(Math.max(2,Math.round(W*rpr)), Math.max(2,Math.round(H*rpr)));
+    UB.uRes.value.set(W*pr, H*pr);
+    worldCam.aspect = W/H; worldCam.updateProjectionMatrix();
+    bubbleCam.aspect = W/H; bubbleCam.updateProjectionMatrix();
+    halfH = TAN*10; halfW = halfH*bubbleCam.aspect; mobile = W/H < .85;
+    U.uScale.value = H/(2*TAN); U.uPR.value = pr;
+    layout(); seedPoints(pollen, -2, 2); seedPoints(bokeh, 2.5, 6);
+    const pxPerUnit = H/(2*halfH);
+    bubbles.forEach(b => { P[b.i].el.style.maxWidth = Math.max(70, b.r*pxPerUnit*1.55) + "px"; });
+  }
+  new ResizeObserver(resize).observe(hero); resize();
+
+  /* night grade follows the viewer's colour scheme */
+  const darkMQ = matchMedia("(prefers-color-scheme: dark)");
+  function grade(){
+    const t = document.documentElement.dataset.theme;
+    NIGHT.value = (t === "dark" || (t !== "light" && darkMQ.matches)) ? 1 : 0;
+  }
+  grade(); darkMQ.addEventListener && darkMQ.addEventListener("change", grade);
+
+  /* pointer */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const ptr = { x:-99, y:-99, active:false };
+  let hovered = null;
+  function setPtr(e){
+    const rc = hero.getBoundingClientRect();
+    ndc.set(((e.clientX-rc.left)/rc.width)*2-1, -((e.clientY-rc.top)/rc.height)*2+1);
+    ptr.x = ndc.x*halfW; ptr.y = ndc.y*halfH; ptr.active = true;
+  }
+  function pick(){
+    ray.setFromCamera(ndc, bubbleCam);
+    const live = bubbles.filter(b => (b.state === "idle" || b.state === "inflate") && b.sc > .6).map(b => b.m);
+    const h = ray.intersectObjects(live, false)[0];
+    return h ? bubbles[h.object.userData.i] : null;
+  }
+  hero.addEventListener("pointermove", e => { setPtr(e); hovered = e.pointerType === "touch" ? null : pick(); hero.style.cursor = hovered ? "pointer" : ""; });
+  hero.addEventListener("pointerleave", () => { ptr.active = false; hovered = null; hero.style.cursor = ""; });
+  hero.addEventListener("pointerdown", e => { if (e.target.closest("a,button")) return; setPtr(e); const b = pick(); if (b) popBubble(b.i, null); else closeDrawer(); });
+  popBubble = (i, trigger) => {
+    const b = bubbles[i];
+    if (!(b.state === "idle" || b.state === "inflate")) { openDrawer(i, trigger, "left"); return; }
+    b.state = "swell"; b.t0 = performance.now(); b.trigger = trigger;
+  };
+
+  /* loop */
+  let last = performance.now(), T = 0, visible = true;
+  new IntersectionObserver(en => { visible = en[0].isIntersecting; }, { threshold:0 }).observe(hero);
+  const ease = x => 1 - Math.pow(1-x, 3);
+  const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); };
+  let px = 0, py = 0;
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (!visible || document.hidden){ last = now; return; }
+    const dt = Math.min(.05, (now-last)/1000); last = now; T += dt; TIME.value = T;
+    if (perfN < 90 && dt > 0){ perfSum += dt; if (++perfN === 90 && perfSum/90 > .032 && rtScale > .55){ rtScale *= .72; perfN = 0; perfSum = 0; resize(); } }
+    const amp = reduce ? .02 : .13;
+
+    px += ((ptr.active ? ndc.x : 0) - px)*Math.min(1, dt*2.5);
+    py += ((ptr.active ? ndc.y : 0) - py)*Math.min(1, dt*2.5);
+    /* real 3D parallax: the camera moves through the meadow */
+    const bob = reduce ? 0 : Math.sin(T*.35)*.04;
+    worldCam.position.set(CAM0.x + px*.9, CAM0.y + py*.18 + bob, CAM0.z);
+    worldCam.lookAt(px*.5, LOOK0.y + (mobile ? 1.7 : 0) + py*.5, LOOK0.z);
+    sky.position.copy(worldCam.position);
+
+    bubbles.forEach(b => {
+      const m = b.m, p = P[b.i], tt = T*b.fs + b.ph;
+      let x = b.base.x + (Math.sin(tt)*.9 + Math.sin(tt*.53+2)*.4)*amp;
+      let y = b.base.y + (Math.cos(tt*.8) + Math.sin(tt*.37+1)*.4)*amp*1.1;
+      let tox = 0, toy = 0;
+      if (ptr.active && !reduce){
+        const dx = x-ptr.x, dy = y-ptr.y, d = Math.hypot(dx,dy) || .001, R = b.r*2;
+        if (d < R){ const push = (1-d/R)*.55; tox = dx/d*push; toy = dy/d*push; }
+      }
+      b.off.x += (tox-b.off.x)*Math.min(1,dt*5); b.off.y += (toy-b.off.y)*Math.min(1,dt*5);
+      x += b.off.x; y += b.off.y; b.pos = {x, y};
+
+      if (b.state === "swell"){
+        const k = Math.min(1, (now-b.t0)/110); b.sc = 1 + .2*k;
+        if (k >= 1){ b.state = "gone"; b.respawn = now + RESPAWN_MS; b.sc = 0; m.visible = false; burst(b); markSeen(b.i); openDrawer(b.i, b.trigger, "left"); }
+      } else if (b.state === "gone"){
+        if (now >= b.respawn){ b.state = "inflate"; b.t0 = now; m.visible = true; }
+      } else if (b.state === "inflate"){
+        const k = Math.min(1, (now-b.t0)/1100); b.sc = back(k); if (k >= 1) b.state = "idle";
+      } else {
+        const target = hovered === b ? 1.06 : 1; b.sc += (target-b.sc)*Math.min(1,dt*10);
+      }
+      b.hover += ((hovered === b ? 1 : 0) - b.hover)*Math.min(1,dt*8);
+      const dimT = (!activePlace || b.place === activePlace) ? 1 : .22;
+      b.dim += (dimT-b.dim)*Math.min(1,dt*6);
+
+      m.position.set(x, y, 0); m.scale.setScalar(Math.max(.0001, b.r*b.sc));
+      const u = m.material.uniforms; u.uHover.value = b.hover; u.uDim.value = b.dim;
+      u.uCenter.value.set(x/halfW*.5 + .5, y/halfH*.5 + .5); u.uRad.value.set(Math.max(.001,b.r*b.sc)/halfW*.5, Math.max(.001,b.r*b.sc)/halfH*.5);
+
+      const el = p.el, sx = (x/halfW*.5 + .5)*W, sy = (.5 - y/halfH*.5)*H;
+      el.style.transform = `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) translate(-50%,-50%) scale(${Math.max(.01,b.sc).toFixed(3)})`;
+      el.style.opacity = b.state === "gone" ? 0 : b.dim;
+      el.tabIndex = b.state === "gone" ? -1 : 0;
+    });
+
+    for (let i=bursts.length-1;i>=0;i--){
+      const s = bursts[i]; s.life += dt;
+      const a = s.pts.geometry.attributes.position.array, v = s.vel, f = Math.max(0, 1 - s.drag*dt);
+      for (let j=0;j<a.length;j+=3){ v[j] *= f; v[j+1] = v[j+1]*f - s.grav*dt; v[j+2] *= f; a[j] += v[j]*dt; a[j+1] += v[j+1]*dt; a[j+2] += v[j+2]*dt; }
+      s.pts.geometry.attributes.position.needsUpdate = true;
+      const k = s.life/s.dur; s.pts.material.uniforms.uAlpha.value = Math.max(0, 1 - k*k);
+      if (k >= 1){ popScene.remove(s.pts); s.pts.geometry.dispose(); s.pts.material.dispose(); bursts.splice(i,1); }
+    }
+    for (let i=rings.length-1;i>=0;i--){
+      const r = rings[i]; r.t += dt; if (r.t < 0) continue;
+      const k = Math.min(1, r.t/r.dur);
+      r.m.scale.setScalar(r.r*(.9 + 1.7*ease(k))); r.m.material.opacity = r.strength*(1-k);
+      if (k >= 1){ popScene.remove(r.m); r.m.material.dispose(); rings.splice(i,1); }
+    }
+    [[pollen,.07,.04],[bokeh,.03,.02]].forEach(([s,vy,vx]) => {
+      if (!s) return; const a = s.pts.geometry.attributes.position.array;
+      for (let i=0;i<s.n;i++){ a[i*3+1] += dt*(vy + (i%5)*.012); a[i*3] += Math.sin(T*.4+i)*dt*vx; if (a[i*3+1] > halfH) a[i*3+1] = -halfH; }
+      s.pts.geometry.attributes.position.needsUpdate = true;
+    });
+
+    renderer.setRenderTarget(rt); renderer.render(worldScene, worldCam);
+    renderer.setRenderTarget(null); renderer.render(popScene, bubbleCam);
+  }
+  requestAnimationFrame(frame);
+} catch(err){
+  console.error(err);
+  labelsEl.style.display = "none";
+  popBubble = (i, t) => openDrawer(i, t, "left");
+} } else {
+  labelsEl.style.display = "none";
+}
+})();
+</script>
+</body>
+</html>
