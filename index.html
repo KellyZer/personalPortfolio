@@ -468,7 +468,7 @@ a.story{text-decoration:none;color:inherit}
 <body>
 
 <header class="bar" id="bar">
-  <a class="name" href="#hero" aria-label="Kelly Zheng, back to top"><span class="mini-avatar"><img width="160" height="160" alt="" src="assets/img-01-b1f37784.webp"></span>Kelly Zheng</a>
+  <a class="name" href="/" aria-label="Kelly Zheng, back to top"><span class="mini-avatar"><img width="160" height="160" alt="" src="assets/img-01-b1f37784.webp"></span>Kelly Zheng</a>
   <nav aria-label="Primary">
     <a href="#experience">Experience</a><a href="#projects">Projects</a><a class="opt" href="#education">Education</a><a class="opt" href="#skills">Skills</a><a href="#contact">Contact</a>
     <button class="sound" id="sound" type="button" aria-pressed="true" title="Music and sound effects start with your first click"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z"/><path class="wv" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="sl" d="M15 9.5l5 5M20 9.5l-5 5"/></svg><span class="stxt">Sound on</span></button>
@@ -1216,6 +1216,16 @@ document.addEventListener("click", e => {
 let activePlace = null;
 
 /* ---------- Labels (keyboard-accessible bubbles) ---------- */
+/* top-bar links scroll in place and keep the address bar clean (no #hero, #experience...) */
+document.querySelectorAll(".bar a.name, .bar nav a[href^='#']").forEach(a => a.addEventListener("click", e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  const id = a.getAttribute("href"), t = id.startsWith("#") ? document.querySelector(id) : null;
+  e.preventDefault();
+  const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  if (t) t.scrollIntoView({ behavior:smooth, block:"start" }); else scrollTo({ top:0, behavior:smooth });
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+}));
+if (location.hash === "#hero") history.replaceState(null, "", location.pathname + location.search);
 const hero = $("#hero"), labelsEl = $("#labels"), canvas = $("#gl");
 P.forEach((p,i) => {
   const el = document.createElement("button");
